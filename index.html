@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PM키우기</title>
+<meta name="theme-color" content="#F2F4F6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101012" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="PM키우기">
+<style>
+:root{
+  --bg:#F2F4F6; --card:#FFFFFF; --card2:#F9FAFB; --line:#E5E8EB;
+  --text:#191F28; --text2:#333D4B; --sub:#6B7684; --sub2:#8B95A1;
+  --blue:#3182F6; --blue-d:#1B64DA; --blue-bg:#E8F3FF;
+  --green:#03B26C; --green-bg:#E5F8F0; --red:#F04452; --red-bg:#FFEEEF;
+  --orange:#FE9800; --orange-bg:#FFF4E5; --yellow-bg:#FFF9E0;
+  --shadow:0 2px 10px rgba(0,27,55,.06);
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#101012; --card:#1D1D21; --card2:#26262B; --line:#33333A;
+    --text:#F3F4F6; --text2:#D5D8DD; --sub:#9EA6B1; --sub2:#7E8691;
+    --blue:#4C93FF; --blue-d:#6AA6FF; --blue-bg:#1B2A42;
+    --green:#2BC88A; --green-bg:#16302A; --red:#FF6B76; --red-bg:#3A1F23;
+    --orange:#FFAC33; --orange-bg:#3A2D17; --yellow-bg:#36301A;
+    --shadow:none; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#101012; --card:#1D1D21; --card2:#26262B; --line:#33333A;
+  --text:#F3F4F6; --text2:#D5D8DD; --sub:#9EA6B1; --sub2:#7E8691;
+  --blue:#4C93FF; --blue-d:#6AA6FF; --blue-bg:#1B2A42;
+  --green:#2BC88A; --green-bg:#16302A; --red:#FF6B76; --red-bg:#3A1F23;
+  --orange:#FFAC33; --orange-bg:#3A2D17; --yellow-bg:#36301A;
+  --shadow:none; color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;-webkit-font-smoothing:antialiased;word-break:keep-all;min-height:100%}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.app{max-width:600px;margin:0 auto;min-height:100vh;padding-bottom:110px}
+
+/* top bar */
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);display:flex;align-items:center;gap:8px;padding:10px 16px;min-height:56px}
+.topbar .ttl{font-size:17px;font-weight:700;flex:1}
+.iconbtn{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:22px;color:var(--text)}
+.iconbtn:hover{background:var(--card2)}
+
+/* home */
+.hero{padding:8px 20px 20px}
+.hero h1{font-size:26px;line-height:1.38;font-weight:800;letter-spacing:-.02em;margin:6px 0 8px}
+.hero p{margin:0;color:var(--sub);font-size:15px;line-height:1.6}
+.card{background:var(--card);border-radius:24px;padding:22px 20px;margin:0 12px 12px;box-shadow:var(--shadow)}
+.prog-top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:12px}
+.prog-top .big{font-size:30px;font-weight:800;letter-spacing:-.02em}
+.prog-top .big small{font-size:16px;color:var(--sub);font-weight:600;margin-left:4px}
+.prog-top .lbl{font-size:14px;color:var(--sub)}
+.bar{height:8px;border-radius:99px;background:var(--card2);overflow:hidden;border:1px solid var(--line)}
+.bar>i{display:block;height:100%;background:var(--blue);border-radius:99px;transition:width .5s}
+.resume{margin-top:18px;display:flex;align-items:center;gap:14px;padding:16px;border-radius:18px;background:var(--blue-bg);width:100%;text-align:left}
+.resume .em{font-size:28px}
+.resume b{display:block;font-size:16px;color:var(--text)}
+.resume span{font-size:13px;color:var(--blue);font-weight:700}
+.sec-h{font-size:20px;font-weight:800;padding:18px 24px 8px;letter-spacing:-.01em}
+.chlist{background:var(--card);border-radius:24px;margin:0 12px 12px;padding:6px 0;box-shadow:var(--shadow)}
+.chrow{display:flex;align-items:center;gap:14px;padding:14px 20px;width:100%;text-align:left}
+.chrow:hover{background:var(--card2)}
+.chrow .ic{width:46px;height:46px;border-radius:15px;background:var(--card2);display:grid;place-items:center;font-size:24px;flex-shrink:0;border:1px solid var(--line)}
+.chrow .tx{flex:1;min-width:0}
+.chrow .tx b{display:block;font-size:16px;font-weight:700;margin-bottom:3px}
+.chrow .tx span{font-size:13px;color:var(--sub)}
+.chrow .st{font-size:13px;font-weight:700;color:var(--sub2);white-space:nowrap}
+.chrow .st.ok{color:var(--green)}
+.chrow .st.go{color:var(--blue)}
+
+/* tab bar */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabbar .in{max-width:600px;margin:0 auto;display:flex}
+.tabbar button{flex:1;padding:10px 0 12px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--sub2);font-weight:600}
+.tabbar button .e{font-size:22px;filter:grayscale(1);opacity:.6}
+.tabbar button.on{color:var(--text)}
+.tabbar button.on .e{filter:none;opacity:1}
+
+/* lesson */
+.segs{display:flex;gap:3px;flex:1}
+.segs i{flex:1;height:4px;border-radius:9px;background:var(--line)}
+.segs i.on{background:var(--blue)}
+.lesson{padding:8px 24px 24px}
+.chip-ch{display:inline-block;font-size:13px;font-weight:700;color:var(--blue);margin-bottom:8px}
+.lesson h2{font-size:25px;line-height:1.38;font-weight:800;letter-spacing:-.02em;margin:0 0 18px}
+.lesson h3{font-size:18px;font-weight:800;margin:28px 0 10px;letter-spacing:-.01em}
+.lesson p{font-size:16.5px;line-height:1.75;color:var(--text2);margin:0 0 14px}
+.lesson p b,.lesson li b{color:var(--text)}
+.lesson ul{padding-left:20px;margin:0 0 14px}
+.lesson li{font-size:16px;line-height:1.7;color:var(--text2);margin-bottom:4px}
+.fig{background:var(--card);border-radius:20px;padding:16px;margin:18px 0;box-shadow:var(--shadow)}
+.fig figcaption{font-size:13px;color:var(--sub);margin-top:10px;text-align:center;line-height:1.5}
+.callout{background:var(--blue-bg);border-radius:18px;padding:16px 18px;margin:18px 0}
+.callout .h{font-size:14px;font-weight:800;color:var(--blue);margin-bottom:6px}
+.callout p{margin:0!important;font-size:15.5px!important;color:var(--text)!important}
+.warn{background:var(--orange-bg)}
+.warn .h{color:var(--orange)}
+.analogy{display:flex;gap:12px;background:var(--card);border-radius:18px;padding:16px;margin:16px 0;box-shadow:var(--shadow);align-items:flex-start}
+.analogy .em{font-size:28px;line-height:1}
+.analogy p{margin:0!important;font-size:15.5px!important}
+.rows{background:var(--card);border-radius:20px;padding:4px 0;margin:16px 0;box-shadow:var(--shadow)}
+.rows .r{display:flex;gap:14px;padding:13px 16px;align-items:flex-start}
+.rows .r+.r{border-top:1px solid var(--line)}
+.rows .r .ic{width:38px;height:38px;border-radius:12px;background:var(--card2);display:grid;place-items:center;font-size:19px;flex-shrink:0;font-weight:800;color:var(--blue)}
+.rows .r b{display:block;font-size:15.5px;margin-bottom:2px;color:var(--text)}
+.rows .r span{display:block;font-size:14.5px;line-height:1.6;color:var(--sub)}
+.tblw{overflow-x:auto;margin:16px 0;border-radius:18px;background:var(--card);box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:420px}
+th,td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.5}
+th{font-size:13px;color:var(--sub);font-weight:700;background:var(--card2)}
+tr:last-child td{border-bottom:0}
+td.hl{color:var(--blue);font-weight:700}
+pre.code{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.6;color:var(--text);margin:12px 0}
+.trans{font-size:14.5px;color:var(--blue);font-weight:600;margin:-4px 0 16px;padding-left:4px}
+.ask{margin:16px 0}
+.ask .bub{background:var(--card);border-radius:18px 18px 18px 6px;padding:13px 16px;margin-bottom:8px;font-size:15px;line-height:1.6;box-shadow:var(--shadow);color:var(--text)}
+.ask .bub small{display:block;color:var(--sub);font-size:13.5px;margin-top:4px}
+.ask .who{font-size:13px;color:var(--sub);font-weight:700;margin-bottom:6px}
+
+/* svg */
+.sv{width:100%;height:auto;display:block}
+.sv .b{fill:var(--card2);stroke:var(--line);stroke-width:1.2}
+.sv .bb{fill:var(--blue-bg);stroke:var(--blue);stroke-width:1.3}
+.sv .bg{fill:var(--green-bg);stroke:var(--green);stroke-width:1.3}
+.sv .bo{fill:var(--orange-bg);stroke:var(--orange);stroke-width:1.3}
+.sv .t{fill:var(--text);font-size:13px;font-weight:700}
+.sv .s{fill:var(--sub);font-size:11px}
+.sv .tb{fill:var(--blue);font-size:12px;font-weight:700}
+.sv .tr{fill:var(--red);font-size:16px;font-weight:800}
+.sv .m{text-anchor:middle}
+.sv .ln{stroke:var(--sub2);stroke-width:1.5;fill:none}
+.sv .lb{stroke:var(--blue);stroke-width:1.8;fill:none}
+.sv .lr{stroke:var(--red);stroke-width:1.5;fill:none}
+.sv .dash{stroke-dasharray:5 4}
+.sv .e{font-size:20px}
+.mk{fill:var(--sub2)} .mkb{fill:var(--blue)}
+
+/* widgets */
+.wg{background:var(--card);border-radius:22px;padding:18px;margin:18px 0;box-shadow:var(--shadow);border:1.5px solid var(--blue-bg)}
+.wg .wh{font-size:14px;font-weight:800;color:var(--blue);margin-bottom:12px}
+.seg{display:flex;background:var(--card2);border-radius:14px;padding:4px;gap:4px;margin-bottom:12px;flex-wrap:wrap}
+.seg button{flex:1;padding:9px 8px;border-radius:10px;font-size:13.5px;font-weight:700;color:var(--sub);min-width:70px}
+.seg button.on{background:var(--card);color:var(--text);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.pillbtns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.pillbtns button{padding:9px 13px;border-radius:99px;background:var(--card2);border:1px solid var(--line);font-size:13.5px;font-weight:600}
+.pillbtns button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.lab{font-size:12.5px;color:var(--sub);font-weight:700;margin:10px 0 4px}
+.status{display:inline-block;padding:4px 10px;border-radius:99px;font-size:13px;font-weight:800}
+.st2{background:var(--green-bg);color:var(--green)} .st4{background:var(--orange-bg);color:var(--orange)} .st5{background:var(--red-bg);color:var(--red)}
+.note{font-size:14px;color:var(--text2);line-height:1.6;margin-top:10px}
+.mini th,.mini td{font-size:13px;padding:8px 10px}
+.mini{min-width:0}
+.dim td{opacity:.28}
+.blocked td{color:var(--sub2)}
+.sw{display:flex;align-items:center;justify-content:space-between;padding:10px 0;font-size:14.5px;font-weight:700}
+.toggle{width:52px;height:30px;border-radius:99px;background:var(--line);position:relative;transition:background .2s}
+.toggle::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.toggle.on{background:var(--blue)}
+.toggle.on::after{left:25px}
+.alert{border-radius:14px;padding:11px 14px;font-size:14px;font-weight:600;margin-top:10px;line-height:1.5}
+.alert.r{background:var(--red-bg);color:var(--red)} .alert.g{background:var(--green-bg);color:var(--green)}
+.pbar{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:14px}
+.pbar .w{width:68px;font-weight:700}
+.pbar .tr{flex:1;height:22px;background:var(--card2);border-radius:8px;overflow:hidden}
+.pbar .tr i{display:block;height:100%;background:var(--blue);border-radius:8px;transition:width .3s}
+.pbar .v{width:46px;text-align:right;color:var(--sub);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--blue)}
+textarea,input[type=number]{width:100%;font:inherit;font-size:15px;color:var(--text);background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px}
+textarea{min-height:90px;resize:vertical}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kv label{font-size:12.5px;color:var(--sub);font-weight:700;display:block;margin-bottom:4px}
+.result{background:var(--blue-bg);border-radius:16px;padding:16px;margin-top:14px}
+.result .big{font-size:26px;font-weight:800;color:var(--text)}
+.result .sm{font-size:13.5px;color:var(--sub);margin-top:4px;line-height:1.6}
+.verdict{display:inline-block;font-weight:800;padding:6px 12px;border-radius:99px;font-size:14px;margin:8px 0}
+.v-good{background:var(--green-bg);color:var(--green)} .v-no{background:var(--card2);color:var(--sub)} .v-hold{background:var(--orange-bg);color:var(--orange)}
+.qa{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.qa:last-of-type{border-bottom:0}
+.qa span:last-child{font-weight:700;white-space:nowrap}
+.smallbtn{padding:10px 16px;border-radius:12px;background:var(--blue-bg);color:var(--blue);font-weight:700;font-size:14px}
+.checks label{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.5;cursor:pointer}
+.checks input{width:22px;height:22px;accent-color:var(--blue);flex-shrink:0;margin-top:0}
+
+/* quiz */
+.qopts{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.qopt{text-align:left;padding:17px 18px;border-radius:16px;background:var(--card);border:1.5px solid var(--line);font-size:16px;line-height:1.5;font-weight:600;box-shadow:var(--shadow)}
+.qopt.sel{border-color:var(--blue);background:var(--blue-bg)}
+.qopt.right{border-color:var(--green);background:var(--green-bg)}
+.qopt.wrong{border-color:var(--red);background:var(--red-bg)}
+.qopt:disabled{cursor:default}
+.qexp{margin-top:16px;border-radius:18px;padding:16px 18px;font-size:15.5px;line-height:1.7}
+.qexp.ok{background:var(--green-bg)} .qexp.no{background:var(--red-bg)}
+.qexp b{display:block;margin-bottom:4px;font-size:16px}
+
+/* done */
+.done{text-align:center;padding:48px 24px}
+.done .em{font-size:72px;animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{0%{transform:scale(.3);opacity:0}100%{transform:scale(1);opacity:1}}
+.done h2{font-size:26px;font-weight:800;margin:16px 0 8px}
+.done p{color:var(--sub);font-size:16px;line-height:1.6;margin:0}
+.score{display:inline-block;margin-top:18px;padding:10px 18px;border-radius:99px;background:var(--blue-bg);color:var(--blue);font-weight:800}
+
+/* CTA */
+.cta{position:fixed;left:0;right:0;bottom:0;z-index:30;background:linear-gradient(to top,var(--bg) 70%,transparent);padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px))}
+.cta .in{max-width:568px;margin:0 auto;display:flex;gap:8px}
+.btn{flex:1;height:56px;border-radius:16px;background:var(--blue);color:#fff;font-size:17px;font-weight:700;transition:transform .1s}
+.btn:active{transform:scale(.98)}
+.btn:disabled{background:var(--line);color:var(--sub2);cursor:default}
+.btn.sec{background:var(--card);color:var(--text);flex:0 0 33%;border:1px solid var(--line)}
+
+/* glossary */
+.search{margin:0 16px 12px;position:relative}
+.search input{width:100%;font:inherit;font-size:16px;padding:14px 16px 14px 44px;border-radius:16px;border:0;background:var(--card);color:var(--text);box-shadow:var(--shadow)}
+.search span{position:absolute;left:16px;top:13px;font-size:18px}
+.gl{background:var(--card);border-radius:24px;margin:0 12px 12px;box-shadow:var(--shadow);padding:4px 0}
+.gl .g{padding:14px 20px}
+.gl .g+.g{border-top:1px solid var(--line)}
+.gl .g b{font-size:16px}
+.gl .g em{font-style:normal;font-size:12px;color:var(--blue);font-weight:700;margin-left:6px;background:var(--blue-bg);padding:2px 7px;border-radius:99px}
+.gl .g p{margin:4px 0 0;font-size:14.5px;color:var(--sub);line-height:1.6}
+.empty{text-align:center;color:var(--sub);padding:40px 20px;font-size:15px}
+.lp{border-radius:14px;padding:12px 14px;margin:8px 0;background:var(--card2);border:1px solid var(--line);font-size:14px;line-height:1.55;color:var(--text);word-break:break-all}
+.lp .rl{font-size:12px;font-weight:800;margin-bottom:4px;color:var(--blue)}
+.lp.model .rl{color:var(--green)} .lp.tool .rl{color:var(--orange)} .lp.human{border-color:var(--orange);background:var(--orange-bg)}
+.lp.last{box-shadow:0 0 0 2px var(--blue)}
+.tokrow{display:flex;justify-content:space-between;font-size:13px;color:var(--sub);margin:4px 0 6px;font-weight:700}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mkb" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs></svg>
+<div class="app" id="app"></div>
+<div id="bottom"></div>
+
+<script>
+/* ---------- helpers ---------- */
+const call=(t,h='💡 PM 포인트')=>`<div class="callout"><div class="h">${h}</div><p>${t}</p></div>`;
+const warn=(t,h='⚠️ 주의')=>`<div class="callout warn"><div class="h">${h}</div><p>${t}</p></div>`;
+const ana=(e,t)=>`<div class="analogy"><div class="em">${e}</div><p>${t}</p></div>`;
+const rows=a=>`<div class="rows">${a.map(r=>`<div class="r"><div class="ic">${r[0]}</div><div><b>${r[1]}</b><span>${r[2]}</span></div></div>`).join('')}</div>`;
+const tbl=(h,a)=>`<div class="tblw"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${a.map(r=>`<tr>${r.map((c,i)=>`<td${i==0?' class="hl"':''}>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const ask=(who,a)=>`<div class="ask"><div class="who">${who}</div>${a.map(x=>`<div class="bub">${x[0]}${x[1]?`<small>${x[1]}</small>`:''}</div>`).join('')}</div>`;
+const fig=(svg,cap)=>`<figure class="fig" style="margin-left:0;margin-right:0">${svg}${cap?`<figcaption>${cap}</figcaption>`:''}</figure>`;
+const W=id=>`<div class="wg" id="${id}"></div>`;
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+/* ---------- diagrams ---------- */
+const bx=(x,y,w,h,c,t,s)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" class="${c}"/><text x="${x+w/2}" y="${s?y+h/2-3:y+h/2+4}" class="t m" style="font-size:11.5px">${t}</text>`+(s?`<text x="${x+w/2}" y="${y+h/2+12}" class="s m" style="font-size:10px">${s}</text>`:'');
+const aw=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="lb" marker-end="url(#arb)"/>`;
+const SVG={
+map:`<svg class="sv" viewBox="0 0 340 210" role="img" aria-label="웹 서비스의 세 층">
+<rect x="10" y="10" width="230" height="52" rx="14" class="bb"/><text x="125" y="34" class="t m">🖥️ 화면 (프론트엔드)</text><text x="125" y="51" class="s m">사용자가 보고 누르는 곳</text>
+<rect x="10" y="74" width="230" height="52" rx="14" class="b"/><text x="125" y="98" class="t m">⚙️ 서버와 데이터 (백엔드)</text><text x="125" y="115" class="s m">저장하고, 지키고, 계산하는 곳</text>
+<rect x="10" y="138" width="230" height="52" rx="14" class="bg"/><text x="125" y="162" class="t m">🤖 AI 기능</text><text x="125" y="179" class="s m">읽고, 판단하고, 만들어내는 곳</text>
+<text x="290" y="40" class="tb m">1장</text><text x="290" y="104" class="tb m">2·3·4장</text><text x="290" y="168" class="tb m">5·6·7장</text>
+<line x1="258" y1="10" x2="258" y2="190" class="ln dash"/>
+</svg>`,
+cs:`<svg class="sv" viewBox="0 0 340 210" role="img" aria-label="브라우저, 서버, 데이터베이스 구조">
+<path d="M55,62 Q170,-6 285,62" class="lr dash"/><text x="170" y="30" class="tr m">✕</text>
+<rect x="8" y="64" width="94" height="84" rx="16" class="bb"/><text x="55" y="96" class="e m">🧑‍💻</text><text x="55" y="120" class="t m">브라우저</text><text x="55" y="137" class="s m">홀의 손님</text>
+<rect x="123" y="64" width="94" height="84" rx="16" class="b"/><text x="170" y="96" class="e m">🍳</text><text x="170" y="120" class="t m">서버</text><text x="170" y="137" class="s m">주방</text>
+<rect x="238" y="64" width="94" height="84" rx="16" class="b"/><text x="285" y="96" class="e m">🗄️</text><text x="285" y="120" class="t m">데이터베이스</text><text x="285" y="137" class="s m">창고</text>
+<line x1="102" y1="92" x2="121" y2="92" class="lb" marker-end="url(#arb)"/><line x1="121" y1="122" x2="104" y2="122" class="ln" marker-end="url(#ar)"/>
+<line x1="217" y1="92" x2="236" y2="92" class="lb" marker-end="url(#arb)"/><line x1="236" y1="122" x2="219" y2="122" class="ln" marker-end="url(#ar)"/>
+<text x="112" y="172" class="tb m">요청 →</text><text x="112" y="188" class="s m">← 응답</text>
+<text x="228" y="172" class="tb m">조회 →</text><text x="228" y="188" class="s m">← 결과</text>
+</svg>`,
+rel:`<svg class="sv" viewBox="0 0 340 270" role="img" aria-label="관계의 세 가지 모양">
+<text x="10" y="40" class="tb">1 : 1</text>
+<rect x="70" y="22" width="90" height="30" rx="15" class="bb"/><text x="115" y="42" class="t m">결혼식</text>
+<rect x="230" y="22" width="90" height="30" rx="15" class="b"/><text x="275" y="42" class="t m">청첩장</text>
+<line x1="160" y1="37" x2="230" y2="37" class="ln"/>
+<text x="10" y="122" class="tb">1 : N</text>
+<rect x="70" y="102" width="90" height="30" rx="15" class="bb"/><text x="115" y="122" class="t m">결혼식</text>
+<rect x="230" y="80" width="90" height="24" rx="12" class="b"/><text x="275" y="96" class="s m">하객 A</text>
+<rect x="230" y="105" width="90" height="24" rx="12" class="b"/><text x="275" y="121" class="s m">하객 B</text>
+<rect x="230" y="130" width="90" height="24" rx="12" class="b"/><text x="275" y="146" class="s m">하객 C …</text>
+<path d="M160,117 L230,92 M160,117 L230,117 M160,117 L230,142" class="ln"/>
+<text x="10" y="222" class="tb">N : M</text>
+<rect x="62" y="188" width="74" height="24" rx="12" class="bb"/><text x="99" y="204" class="s m">결혼식 1</text>
+<rect x="62" y="226" width="74" height="24" rx="12" class="bb"/><text x="99" y="242" class="s m">결혼식 2</text>
+<rect x="160" y="200" width="70" height="38" rx="10" class="bo"/><text x="195" y="217" class="t m">계약</text><text x="195" y="231" class="s m">연결표</text>
+<rect x="254" y="188" width="78" height="24" rx="12" class="b"/><text x="293" y="204" class="s m">스냅 업체</text>
+<rect x="254" y="226" width="78" height="24" rx="12" class="b"/><text x="293" y="242" class="s m">드레스샵</text>
+<path d="M136,200 L160,214 M136,238 L160,224 M230,214 L254,200 M230,224 L254,238" class="ln"/>
+</svg>`,
+erd:`<svg class="sv" viewBox="0 0 340 300" role="img" aria-label="amafoyer 테이블 관계도">
+<rect x="115" y="12" width="110" height="60" rx="14" class="bb"/><text x="170" y="38" class="t m">weddings</text><text x="170" y="56" class="s m">결혼식 (중심)</text>
+<rect x="5" y="128" width="104" height="56" rx="14" class="b"/><text x="57" y="152" class="t m">members</text><text x="57" y="169" class="s m">부부·플래너 권한</text>
+<rect x="118" y="128" width="104" height="56" rx="14" class="b"/><text x="170" y="152" class="t m">guests</text><text x="170" y="169" class="s m">하객·응답·축의금</text>
+<rect x="231" y="128" width="104" height="56" rx="14" class="b"/><text x="283" y="152" class="t m">budget_items</text><text x="283" y="169" class="s m">예산 항목</text>
+<rect x="231" y="232" width="104" height="56" rx="14" class="bo"/><text x="283" y="256" class="t m">quotes</text><text x="283" y="273" class="s m">견적 원본+AI 판독</text>
+<rect x="118" y="232" width="104" height="56" rx="14" class="b"/><text x="170" y="256" class="t m">vendors</text><text x="170" y="273" class="s m">업체</text>
+<path d="M150,72 L57,128 M170,72 L170,128 M190,72 L283,128" class="ln"/>
+<line x1="283" y1="184" x2="283" y2="232" class="ln"/><line x1="231" y1="260" x2="222" y2="260" class="ln"/>
+<text x="92" y="100" class="tb">1:N</text><text x="176" y="104" class="tb">1:N</text><text x="236" y="100" class="tb">1:N</text><text x="290" y="212" class="tb">1:N</text>
+<text x="10" y="226" class="s">모든 표에 wedding_id</text><text x="10" y="242" class="s">= 데이터 격리의 끈</text>
+</svg>`,
+matrix:`<svg class="sv" viewBox="0 0 340 270" role="img" aria-label="되돌리기 비용과 영향의 2x2 매트릭스">
+<rect x="190" y="14" width="140" height="112" rx="12" class="bb" opacity=".8"/><text x="260" y="34" class="tb m">한 방향 문</text><text x="260" y="50" class="s m">천천히, 신중하게</text>
+<rect x="44" y="130" width="140" height="100" rx="12" class="bg" opacity=".7"/><text x="114" y="220" class="t m" style="fill:var(--green)">양방향 문: 빨리</text>
+<line x1="40" y1="236" x2="330" y2="236" class="ln" marker-end="url(#ar)"/><line x1="40" y1="236" x2="40" y2="10" class="ln" marker-end="url(#ar)"/>
+<text x="330" y="256" class="s" text-anchor="end">되돌리기 어려움 →</text><text x="20" y="130" class="s m" transform="rotate(-90 20 130)">영향 큼 →</text>
+<circle cx="70" cy="200" r="5" fill="var(--green)"/><text x="80" y="204" class="s">버튼 색</text>
+<circle cx="95" cy="168" r="5" fill="var(--green)"/><text x="105" y="172" class="s">안내 문구</text>
+<circle cx="140" cy="146" r="5" fill="var(--green)"/><text x="150" y="150" class="s">화면 배치</text>
+<circle cx="225" cy="104" r="5" fill="var(--blue)"/><text x="235" y="108" class="s">결제사 선택</text>
+<circle cx="265" cy="80" r="5" fill="var(--blue)"/><text x="275" y="84" class="s">인증 방식</text>
+<circle cx="300" cy="62" r="5" fill="var(--blue)"/><text x="296" y="78" class="s" text-anchor="end">데이터 구조·DB</text>
+</svg>`,
+arch:`<svg class="sv" viewBox="0 0 340 390" role="img" aria-label="amafoyer 전체 아키텍처">
+<rect x="14" y="8" width="146" height="50" rx="14" class="bb"/><text x="87" y="30" class="t m">👰 예비부부</text><text x="87" y="47" class="s m">로그인 필요</text>
+<rect x="180" y="8" width="146" height="50" rx="14" class="bb"/><text x="253" y="30" class="t m">🙋 하객</text><text x="253" y="47" class="s m">링크로 접속</text>
+<path d="M87,58 L87,88 M253,58 L253,88" class="lb" marker-end="url(#arb)"/>
+<text x="170" y="80" class="s m">amafoyer.kr (도메인)</text>
+<rect x="14" y="92" width="312" height="44" rx="14" class="b"/><text x="170" y="113" class="t m">☁️ Vercel: 화면 배달</text><text x="170" y="129" class="s m">전국에 사본을 두고 빠르게 전달 (CDN)</text>
+<line x1="170" y1="136" x2="170" y2="160" class="ln" marker-end="url(#ar)"/>
+<rect x="14" y="164" width="312" height="132" rx="16" class="b"/><text x="28" y="186" class="t">🏢 Supabase (임대 주방)</text>
+<rect x="24" y="198" width="70" height="86" rx="10" class="bb"/><text x="59" y="230" class="e m">🔑</text><text x="59" y="252" class="t m">인증</text><text x="59" y="268" class="s m">3장</text>
+<rect x="100" y="198" width="70" height="86" rx="10" class="bb"/><text x="135" y="230" class="e m">🗄️</text><text x="135" y="252" class="t m">DB+RLS</text><text x="135" y="268" class="s m">2·3장</text>
+<rect x="176" y="198" width="70" height="86" rx="10" class="bb"/><text x="211" y="230" class="e m">🖼️</text><text x="211" y="252" class="t m">저장소</text><text x="211" y="268" class="s m">사진·PDF</text>
+<rect x="252" y="198" width="66" height="86" rx="10" class="bo"/><text x="285" y="230" class="e m">⚡</text><text x="285" y="252" class="t m">함수</text><text x="285" y="268" class="s m">비밀 작업</text>
+<line x1="285" y1="284" x2="285" y2="318" class="ln" marker-end="url(#ar)"/>
+<rect x="14" y="322" width="96" height="52" rx="12" class="bg"/><text x="62" y="345" class="t m">🤖 AI API</text><text x="62" y="362" class="s m">견적서 판독</text>
+<rect x="122" y="322" width="96" height="52" rx="12" class="b"/><text x="170" y="345" class="t m">💬 알림톡</text><text x="170" y="362" class="s m">하객 안내</text>
+<rect x="230" y="322" width="96" height="52" rx="12" class="b"/><text x="278" y="345" class="t m">💳 결제</text><text x="278" y="362" class="s m">유료 기능</text>
+<path d="M285,310 L62,310 L62,322 M170,310 L170,322" class="ln"/>
+</svg>`,
+deploy:`<svg class="sv" viewBox="0 0 340 130" role="img" aria-label="배포 흐름">
+<rect x="4" y="20" width="72" height="64" rx="14" class="b"/><text x="40" y="48" class="e m">💻</text><text x="40" y="72" class="t m">내 컴퓨터</text>
+<rect x="92" y="20" width="72" height="64" rx="14" class="b"/><text x="128" y="48" class="e m">🐙</text><text x="128" y="72" class="t m">GitHub</text>
+<rect x="180" y="20" width="72" height="64" rx="14" class="bo"/><text x="216" y="48" class="e m">🧪</text><text x="216" y="72" class="t m">미리보기</text>
+<rect x="268" y="20" width="68" height="64" rx="14" class="bb"/><text x="302" y="48" class="e m">🚀</text><text x="302" y="72" class="t m">운영</text>
+<path d="M76,52 L90,52 M164,52 L178,52 M252,52 L266,52" class="lb" marker-end="url(#arb)"/>
+<text x="40" y="106" class="s m">코드 작성</text><text x="128" y="106" class="s m">저장·검토</text><text x="216" y="106" class="s m">리허설</text><text x="302" y="106" class="s m">실제 고객</text>
+</svg>`,
+ctx:`<svg class="sv" viewBox="0 0 340 200" role="img" aria-label="컨텍스트 윈도우 개념도">
+<text x="170" y="20" class="t m">🧑‍💼 AI의 책상 = 컨텍스트 윈도우</text>
+<rect x="10" y="34" width="320" height="100" rx="16" class="b"/>
+<rect x="20" y="46" width="62" height="76" rx="10" class="bb"/><text x="51" y="80" class="t m">📋</text><text x="51" y="102" class="s m">업무 지시</text>
+<rect x="88" y="46" width="104" height="76" rx="10" class="b" style="fill:var(--card)"/><text x="140" y="80" class="t m">💬💬💬</text><text x="140" y="102" class="s m">지난 대화 전부</text>
+<rect x="198" y="46" width="66" height="76" rx="10" class="bo"/><text x="231" y="80" class="t m">📄</text><text x="231" y="102" class="s m">첨부 자료</text>
+<rect x="270" y="46" width="50" height="76" rx="10" class="bg dash"/><text x="295" y="80" class="t m">✍️</text><text x="295" y="102" class="s m">답변</text>
+<path d="M40,150 q-14,14 -6,34" class="lr dash"/><text x="54" y="175" class="s">넘치면 오래된 것부터 밀려나요</text>
+<text x="170" y="196" class="tb m">매 요청마다 책상 전체를 통째로 다시 보냅니다</text>
+</svg>`,
+rag:`<svg class="sv" viewBox="0 0 340 250" role="img" aria-label="RAG 흐름">
+<rect x="8" y="10" width="146" height="48" rx="14" class="bb"/><text x="81" y="31" class="t m">❓ 사용자 질문</text><text x="81" y="48" class="s m">"강남 홀 대관료 평균?"</text>
+<rect x="186" y="10" width="146" height="48" rx="14" class="b"/><text x="259" y="31" class="t m">🔎 의미로 검색</text><text x="259" y="48" class="s m">임베딩 비교</text>
+<rect x="186" y="96" width="146" height="54" rx="14" class="bo"/><text x="259" y="119" class="t m">📚 우리 데이터</text><text x="259" y="137" class="s m">견적·가격표 (벡터DB)</text>
+<rect x="8" y="96" width="146" height="54" rx="14" class="b"/><text x="81" y="119" class="t m">🧩 관련 조각 3개</text><text x="81" y="137" class="s m">책상 위에 올림</text>
+<rect x="8" y="188" width="146" height="50" rx="14" class="bg"/><text x="81" y="209" class="t m">🤖 LLM</text><text x="81" y="226" class="s m">질문 + 조각으로 답변</text>
+<rect x="186" y="188" width="146" height="50" rx="14" class="bb"/><text x="259" y="209" class="t m">✅ 답변 + 출처</text><text x="259" y="226" class="s m">근거를 보여줌</text>
+<line x1="154" y1="34" x2="184" y2="34" class="lb" marker-end="url(#arb)"/>
+<line x1="259" y1="58" x2="259" y2="94" class="lb" marker-end="url(#arb)"/>
+<line x1="186" y1="123" x2="156" y2="123" class="lb" marker-end="url(#arb)"/>
+<line x1="81" y1="150" x2="81" y2="186" class="lb" marker-end="url(#arb)"/>
+<line x1="154" y1="213" x2="184" y2="213" class="lb" marker-end="url(#arb)"/>
+</svg>`,
+agent:`<svg class="sv" viewBox="0 0 340 250" role="img" aria-label="에이전트 루프">
+<path d="M200,40 A95,85 0 0 1 292,108" class="lb" marker-end="url(#arb)"/>
+<path d="M290,148 A95,85 0 0 1 200,212" class="lb" marker-end="url(#arb)"/>
+<path d="M140,212 A95,85 0 0 1 48,148" class="lb" marker-end="url(#arb)"/>
+<path d="M50,108 A95,85 0 0 1 140,40" class="lb" marker-end="url(#arb)"/>
+<rect x="115" y="14" width="110" height="38" rx="19" class="bb"/><text x="170" y="38" class="t m">🎯 목표 이해</text>
+<rect x="232" y="110" width="104" height="38" rx="19" class="b"/><text x="284" y="134" class="t m">🧠 다음 행동</text>
+<rect x="115" y="200" width="110" height="38" rx="19" class="bo"/><text x="170" y="224" class="t m">🛠️ 도구 실행</text>
+<rect x="4" y="110" width="104" height="38" rx="19" class="b"/><text x="56" y="134" class="t m">👀 결과 확인</text>
+<text x="170" y="122" class="tb m">끝날 때까지</text><text x="170" y="140" class="tb m">반복</text>
+</svg>`,
+hitl:`<svg class="sv" viewBox="0 0 340 320" role="img" aria-label="사람 확인 흐름">
+<rect x="95" y="6" width="150" height="38" rx="12" class="b"/><text x="170" y="30" class="t m">📷 견적서 업로드</text>
+<rect x="95" y="62" width="150" height="38" rx="12" class="bg"/><text x="170" y="86" class="t m">🤖 AI가 판독</text>
+<polygon points="170,118 236,146 170,174 104,146" class="bo"/><text x="170" y="150" class="t m">확신도?</text>
+<rect x="6" y="196" width="150" height="48" rx="12" class="bb"/><text x="81" y="216" class="t m">높음</text><text x="81" y="233" class="s m">한눈에 보고 "맞아요"</text>
+<rect x="184" y="196" width="150" height="48" rx="12" class="bo"/><text x="259" y="216" class="t m">낮음</text><text x="259" y="233" class="s m">노란 칸만 직접 수정</text>
+<rect x="95" y="268" width="150" height="44" rx="12" class="bb"/><text x="170" y="287" class="t m">💾 저장</text><text x="170" y="303" class="s m">+ 정답 데이터로 축적</text>
+<path d="M170,44 L170,60 M170,100 L170,116" class="ln" marker-end="url(#ar)"/>
+<path d="M104,146 L81,146 L81,194 M236,146 L259,146 L259,194" class="ln" marker-end="url(#ar)"/>
+<path d="M81,244 L81,290 L93,290 M259,244 L259,290 L247,290" class="ln" marker-end="url(#ar)"/>
+</svg>`,
+layers:`<svg class="sv" viewBox="0 0 340 300" role="img" aria-label="모델 레이어와 애플리케이션 레이어">
+<rect x="8" y="8" width="324" height="284" rx="20" class="b"/><text x="170" y="34" class="t m">🧰 애플리케이션 레이어 = 하네스</text>
+<path d="M70,82 L135,125 M170,82 L170,108 M270,82 L205,125 M116,160 L118,160 M224,160 L222,160 M70,240 L135,195 M170,240 L170,212 M270,240 L205,195" class="ln dash"/>
+<circle cx="170" cy="160" r="52" class="bg"/><text x="170" y="156" class="t m">🧠 모델</text><text x="170" y="174" class="s m">글 넣으면 글</text>
+${bx(24,52,92,30,'bb','📋 지시 조립')}${bx(124,52,92,30,'bb','🗂️ 컨텍스트')}${bx(224,52,92,30,'bb','🛠️ 도구')}
+${bx(18,145,98,30,'bb','💾 기억')}${bx(224,145,98,30,'bb','✅ 검증·재시도')}
+${bx(24,240,92,30,'bb','🚦 흐름 제어')}${bx(124,240,92,30,'bb','🙋 사람 승인')}${bx(224,240,92,30,'bb','📝 기록·한도')}
+</svg>`,
+p1:`<svg class="sv" viewBox="0 0 340 80" role="img" aria-label="체이닝">${bx(2,20,58,40,'b','입력','견적서')}${aw(60,40,72,40)}${bx(74,20,58,40,'bg','LLM ①','항목 추출')}${aw(132,40,144,40)}${bx(146,20,58,40,'bo','검사','형식 OK?')}${aw(204,40,216,40)}${bx(218,20,58,40,'bg','LLM ②','표준화')}${aw(276,40,288,40)}${bx(290,20,48,40,'bb','결과')}</svg>`,
+p2:`<svg class="sv" viewBox="0 0 340 130" role="img" aria-label="라우팅">${bx(2,45,62,40,'b','입력','파일')}${aw(64,65,84,65)}${bx(86,45,72,40,'bo','분류','무슨 파일?')}${aw(158,60,196,22)}${aw(158,65,196,65)}${aw(158,70,196,108)}${bx(198,6,140,32,'bg','📷 사진 → 비전 판독')}${bx(198,49,140,32,'bg','📄 PDF → 문서 판독')}${bx(198,92,140,32,'b','📊 엑셀 → 규칙으로')}</svg>`,
+p3:`<svg class="sv" viewBox="0 0 340 130" role="img" aria-label="병렬화">${bx(2,45,60,40,'b','입력','견적서')}${aw(62,60,98,22)}${aw(62,65,98,65)}${aw(62,70,98,108)}${bx(100,6,112,32,'bg','항목·금액')}${bx(100,49,112,32,'bg','추가금 조건')}${bx(100,92,112,32,'bg','위약·환불 조항')}${aw(212,22,248,60)}${aw(212,65,248,65)}${aw(212,108,248,70)}${bx(250,45,88,40,'bb','합치기','한 장 요약')}</svg>`,
+p4:`<svg class="sv" viewBox="0 0 340 130" role="img" aria-label="지휘자-작업자">${bx(2,45,72,40,'bo','지휘자','일 나누기')}${aw(74,60,108,22)}${aw(74,65,108,65)}${aw(74,70,108,108)}${bx(110,6,104,32,'bg','작업자: 홀')}${bx(110,49,104,32,'bg','작업자: 스냅')}${bx(110,92,104,32,'bg','작업자: 드레스')}${aw(214,22,250,60)}${aw(214,65,250,65)}${aw(214,108,250,70)}${bx(252,45,86,40,'bo','지휘자','결과 종합')}</svg>`,
+p5:`<svg class="sv" viewBox="0 0 340 100" role="img" aria-label="평가자-개선자">${bx(4,26,86,44,'bg','생성 LLM','초안 작성')}${aw(90,38,150,38)}<text x="120" y="30" class="s m">초안</text>${bx(152,26,86,44,'bo','평가 LLM','기준 채점')}<line x1="152" y1="60" x2="92" y2="60" class="ln" marker-end="url(#ar)"/><text x="121" y="80" class="s m">미달이면 고쳐와</text>${aw(238,48,262,48)}<text x="250" y="40" class="s m">통과</text>${bx(264,26,72,44,'bb','결과')}</svg>`,
+sub:`<svg class="sv" viewBox="0 0 340 200" role="img" aria-label="서브에이전트 구조">${bx(80,8,180,46,'bo','🧑‍✈️ 메인 에이전트','계획·종합')}${aw(130,54,56,108)}${aw(170,54,170,108)}${aw(210,54,284,108)}<text x="170" y="90" class="tb m" style="font-size:10.5px">일을 맡기고, 요약만 돌려받음</text>${bx(4,110,104,50,'bg','서브 A','홀 조사')}${bx(118,110,104,50,'bg','서브 B','스냅 조사')}${bx(232,110,104,50,'bg','서브 C','드레스 조사')}<text x="170" y="186" class="s m">각자 깨끗한 책상(컨텍스트)에서 일함</text></svg>`
+};
+
+/* ---------- curriculum ---------- */
+const CH=[
+{id:'c0',emoji:'🧭',title:'시작하기',sub:'이 과정의 지도와 목표',min:5,lessons:[
+{t:'PM에게 필요한 깊이는 어디까지일까',h:`
+<p>이 과정의 목표는 개발자가 되는 게 아닙니다. <b>"정확하게 시키고, 결과가 맞는지 판단할 수 있는 사람"</b>이 되는 것입니다.</p>
+${ana('🏗️','건축주는 벽돌을 직접 쌓지 않습니다. 하지만 "기둥을 여기 세우면 나중에 거실을 못 넓힌다"는 건 알아야 하죠. 이 과정은 그 수준을 목표로 합니다.')}
+<p>웹 서비스는 크게 세 층으로 되어 있습니다. 챕터도 이 순서를 따라갑니다.</p>
+${fig(SVG.map,'아래층으로 갈수록 눈에 안 보이지만, 바꾸기 어렵습니다')}
+<h3>끝나면 할 수 있게 되는 것</h3>
+${rows([['1','개발자와 같은 단어로 대화하기','API, 외래키, RLS, 토큰, RAG 같은 말이 나와도 흐름을 놓치지 않습니다.'],['2','되돌리기 어려운 결정 골라내기','지금 신중해야 할 것과 대충 해도 되는 것을 구분합니다.'],['3','AI를 넣을 자리 판단하기','AI가 필요한 곳, 규칙으로 충분한 곳, 아직 이른 곳을 가려냅니다.'],['4','Claude Code 같은 도구에 일 시키기','스펙을 쓰고, 작게 쪼개고, 결과를 검증합니다.']])}
+`},
+{t:'이렇게 공부하세요',h:`
+<p>총 9개 장, 약 5시간입니다. 장마다 <b>설명 → 직접 만져보기 → 퀴즈</b> 순서로 갑니다.</p>
+${rows([['🧪','파란 테두리 상자는 직접 눌러보세요','버튼을 누르고 슬라이더를 움직이면 개념이 손에 잡힙니다. 읽기만 하면 절반만 남아요.'],['💡','PM 포인트만 모아 읽어도 복습이 됩니다','각 레슨의 파란 상자는 실무에서 바로 쓸 한 줄 요약입니다.'],['📖','모르는 단어는 용어집 탭에','하단 탭에서 언제든 검색할 수 있습니다.'],['💾','진도는 자동 저장됩니다','이 브라우저에 저장되니 중간에 닫아도 이어서 볼 수 있어요.']])}
+${call('모든 예시는 amafoyer(웨딩 준비 앱)로 듭니다. 이미 고민하고 있는 제품이라 개념이 바로 실무로 연결됩니다.','🎯 예시 원칙')}
+`}
+],quiz:[]},
+
+{id:'c1',emoji:'🍽️',title:'웹은 어떻게 돌아가나',sub:'클라이언트, 서버, HTTP, API',min:30,lessons:[
+{t:'브라우저는 홀, 서버는 주방',h:`
+<p>모든 웹 서비스는 식당과 똑같이 생겼습니다. 손님은 홀에 앉아 주문하고, 요리는 주방에서, 재료는 창고에 있습니다.</p>
+${fig(SVG.cs,'손님(브라우저)은 창고(DB)에 직접 들어갈 수 없습니다')}
+${tbl(['식당','웹 서비스','하는 일'],[['손님 테이블','브라우저 (클라이언트)','화면을 보여주고 요청을 보냄'],['홀 인테리어·메뉴판','프론트엔드','버튼, 글자, 레이아웃'],['주문서','API 요청','정해진 양식으로 부탁'],['주방','서버 (백엔드)','규칙대로 처리하고 계산'],['창고','데이터베이스','정보를 쌓아둠']])}
+${call('브라우저에 있는 코드는 누구나 F12(개발자도구)로 열어볼 수 있습니다. 그래서 중요한 판단과 비밀은 전부 주방(서버) 쪽에 둡니다. 이게 보안의 출발점입니다.')}
+`},
+{t:'주문서의 생김새: HTTP',h:`
+<p>브라우저와 서버가 주고받는 약속된 형식을 <b>HTTP</b>라고 합니다. 주문서에는 항상 네 가지가 적혀 있어요.</p>
+${rows([['📍','어디로 (URL)','amafoyer.kr/weddings/W-001/guests 처럼 "어느 창구"인지'],['✋','무엇을 (메서드)','보여달라는 건지, 새로 만들라는 건지'],['🪪','누가 (헤더)','로그인한 사람의 입장 팔찌(토큰)'],['📦','내용 (본문)','"김민수, 1명, 참석" 같은 실제 데이터']])}
+<h3>메서드: 네 가지 동사</h3>
+${tbl(['메서드','뜻','식당 말로'],[['GET','조회','메뉴 좀 보여주세요'],['POST','새로 만들기','주문할게요'],['PATCH','일부 수정','맵기만 바꿔주세요'],['DELETE','삭제','주문 취소할게요']])}
+<h3>상태 코드: 주방의 대답</h3>
+${tbl(['코드','뜻','식당 말로'],[['200','성공','네, 나왔습니다'],['201','생성 성공','주문 접수됐습니다'],['400','요청이 잘못됨','주문서를 잘못 쓰셨어요'],['401','누군지 모름','로그인부터 하세요'],['403','권한 없음','VIP룸은 못 들어가세요'],['404','없음','그런 메뉴 없어요'],['500','서버 오류','주방에 불났어요']])}
+${call('4로 시작하면 요청한 쪽 문제, 5로 시작하면 서버 쪽 문제입니다. 버그를 전달할 때 "403이 떴어요"라고만 해도 개발자가 찾는 시간이 크게 줄어듭니다.')}
+`},
+{t:'API: 주방이 받는 주문서 양식',h:`
+<p><b>API</b>는 "이 양식으로 주문하면 이걸 드립니다"라는 약속 목록입니다. 메뉴판과 주문서를 합친 것이라고 보면 됩니다.</p>
+<p>주고받는 내용은 대부분 <b>JSON</b>이라는 형식입니다. 이름표와 값을 짝지어 적는 방식이에요.</p>
+<pre class="code">{
+  "name": "이지민",
+  "count": 2,
+  "response": "참석"
+}</pre>
+<p>아래에서 여러 주문을 직접 보내보세요. 같은 창구라도 누가, 어떻게 요청하느냐에 따라 대답이 달라집니다.</p>
+${W('w_api')}
+${call('외부 서비스도 원리가 같습니다. 카카오 로그인, 결제, Claude 같은 AI도 전부 "남의 주방에 정해진 양식으로 주문서를 보내는 것"입니다. 그래서 새 기능을 볼 때 첫 질문은 "이건 어느 API를 부르나요?"입니다.')}
+`},
+{t:'정적 vs 동적, 프론트 vs 백엔드',h:`
+<p>지금까지 만든 HTML은 <b>정적 페이지</b>입니다. 인쇄된 전단지처럼 누가 열어도 똑같은 내용이 나와요.</p>
+<p>그런데 amafoyer는 사람마다 다른 내용을 보여줘야 합니다. A 커플에겐 A 커플의 하객 명단, B 커플에겐 B 커플의 명단. 이게 <b>동적 서비스</b>이고, 동적이 되려면 백엔드가 필요합니다.</p>
+${tbl(['구분','하는 일','대표 기술'],[['프론트엔드','화면 그리기, 클릭 처리','HTML(뼈대), CSS(옷), JavaScript(움직임), React·Next.js(조립 틀)'],['백엔드','저장, 권한, 계산, 외부 연동','데이터베이스, 서버 언어(Node.js, Python), BaaS'],['풀스택','둘 다','요즘은 AI 코딩 도구 덕에 1인 풀스택이 흔해짐']])}
+${ana('🧱','React는 레고 블록 규격 같은 겁니다. "하객 카드" 블록을 하나 만들어두면 100명이든 1000명이든 같은 블록을 찍어냅니다. Next.js는 그 레고로 집 전체를 짓는 설계 틀이고요.')}
+`},
+{t:'PM 체크포인트',h:`
+<p>1장 내용만으로도 개발 회의에서 던질 수 있는 좋은 질문이 생깁니다. 각 질문이 왜 중요한지도 같이 보세요.</p>
+${ask('👨‍💻 개발자에게 이렇게 물어보세요',[['"이 기능, 새 API가 필요한가요, 기존 걸로 되나요?"','새 API는 설계·테스트·보안 검토가 따라옵니다. 일정 추정이 달라져요.'],['"실패하면 어떤 코드가 나오고, 사용자에겐 뭘 보여주나요?"','오류 화면은 기획자가 정하지 않으면 아무도 안 만듭니다.'],['"이 금액은 화면에서 계산하나요, 서버에서 계산하나요?"','돈과 권한에 관련된 계산은 반드시 서버에서 해야 합니다. 화면 계산은 사용자가 조작할 수 있어요.']])}
+`}
+],quiz:[
+{q:'하객이 청첩장 링크에서 "참석" 버튼을 눌렀습니다. 이때 보내는 요청의 메서드는?',o:['GET','POST','DELETE','404'],a:1,e:'새로운 응답 기록을 만드는 것이니 POST입니다. GET은 조회, DELETE는 삭제, 404는 메서드가 아니라 상태 코드예요.'},
+{q:'신랑이 로그인한 상태로 다른 커플의 결혼식 주소를 열었더니 거절됐습니다. 이때 상태 코드는?',o:['401','403','404','500'],a:1,e:'누군지는 확인됐지만 권한이 없으니 403입니다. 401은 "누군지 모르겠다(로그인 안 됨)"일 때예요.'},
+{q:'축의금 합계를 브라우저에서 계산해 그대로 저장하면 위험한 가장 큰 이유는?',o:['속도가 느려서','브라우저 코드는 사용자가 조작할 수 있어서','서버 비용이 더 들어서','디자인이 깨져서'],a:1,e:'브라우저는 사용자 손 안에 있습니다. 돈과 권한 계산은 반드시 서버(주방)에서 해야 합니다.'}
+]},
+
+{id:'c2',emoji:'🗄️',title:'데이터베이스',sub:'테이블, 키, 관계, SQL, 설계 원칙',min:45,lessons:[
+{t:'데이터베이스는 규칙이 엄격한 엑셀',h:`
+<p>엑셀을 떠올리면 가장 정확합니다. <b>시트 하나 = 테이블 하나</b>, 열은 항목(컬럼), 행은 한 건의 기록(레코드)입니다.</p>
+<p>엑셀과 다른 점은 세 가지예요.</p>
+${rows([['🔒','칸마다 타입이 강제됩니다','숫자 칸에 "이십만"을 넣으면 거부됩니다. 지저분한 데이터가 원천 차단돼요.'],['👥','수천 명이 동시에 씁니다','엑셀 파일은 둘이 동시에 고치면 꼬이지만, DB는 순서를 정리해줍니다.'],['📏','규칙을 DB가 지킵니다','"하객은 반드시 어느 결혼식에 속해야 한다" 같은 규칙을 걸 수 있어요.']])}
+${tbl(['타입','담는 것','예시'],[['text','글자','이지민, 참석'],['integer','정수','2, 1700000'],['timestamp','날짜와 시각','2026-05-16 12:30'],['boolean','참/거짓','초대장 발송 여부'],['jsonb','자유 형식 묶음','AI가 읽은 견적서 원본 결과']])}
+${call('돈은 반드시 정수(원 단위)로 저장하세요. 컴퓨터에서 소수 계산은 0.1+0.2가 0.30000000000000004가 되는 식의 미세한 오차가 납니다. 축의금 장부에 1원 오차가 쌓이면 신뢰가 무너집니다.')}
+`},
+{t:'기본키와 외래키: 테이블을 잇는 끈',h:`
+<p><b>기본키(PK)</b>는 각 행의 주민번호입니다. 하객 이름이 "이지민"으로 같은 사람이 둘이어도 id가 다르면 구분됩니다.</p>
+<p><b>외래키(FK)</b>는 "이 행은 저쪽 표의 몇 번과 연결돼요"라는 끈입니다. 하객 표의 wedding_id 칸이 바로 그거예요.</p>
+<p>아래에서 결혼식을 바꿔보세요. 외래키 하나로 원하는 결혼식의 하객만 골라냅니다.</p>
+${W('w_fk')}
+${call('모든 테이블에 wedding_id를 넣는 것이 amafoyer 설계의 핵심입니다. 이 끈이 있어야 3장에서 배울 "내 결혼식만 보기" 보안 규칙을 걸 수 있어요.')}
+`},
+{t:'관계의 세 가지 모양',h:`
+<p>테이블끼리의 관계는 딱 세 종류입니다.</p>
+${fig(SVG.rel,'N:M은 가운데 연결표가 필요합니다')}
+${rows([['1:1','결혼식 하나에 청첩장 하나','드물고 단순합니다. 사실 같은 표에 합쳐도 되는 경우가 많아요.'],['1:N','결혼식 하나에 하객 여럿','가장 흔합니다. N쪽(하객)에 외래키(wedding_id)를 둡니다.'],['N:M','업체 하나가 여러 결혼식, 결혼식 하나가 여러 업체','중간에 "계약" 같은 연결표를 만들어 1:N 두 개로 쪼갭니다.']])}
+${ana('📑','N:M의 연결표는 그냥 끈이 아니라 그 자체가 정보입니다. "계약" 표에는 계약 금액, 계약일, 추가금 조건이 들어가죠. 실제로 서비스에서 가장 값진 데이터가 연결표에 쌓이는 경우가 많습니다.')}
+`},
+{t:'SQL: 데이터에게 묻는 언어',h:`
+<p><b>SQL</b>은 데이터베이스에 질문하는 표준 언어입니다. 영어 문장처럼 읽혀서 생각보다 쉬워요.</p>
+<pre class="code">SELECT name, count
+FROM guests
+WHERE wedding_id = 'W-001'
+  AND response = '참석';</pre>
+<div class="trans">→ guests 표에서, W-001 결혼식이면서 참석인 사람의 이름과 인원을 보여줘</div>
+<pre class="code">SELECT category, AVG(amount)
+FROM quotes
+GROUP BY category;</pre>
+<div class="trans">→ 견적 항목별로 묶어서 평균 금액을 내줘 (= 엑셀 피벗 테이블)</div>
+<pre class="code">SELECT g.name, w.date
+FROM guests g
+JOIN weddings w ON g.wedding_id = w.id;</pre>
+<div class="trans">→ 하객 표와 결혼식 표를 끈으로 이어서 함께 보여줘 (= VLOOKUP)</div>
+${tbl(['SQL','엑셀로 치면'],[['SELECT','어떤 열을 볼지 고르기'],['WHERE','필터'],['GROUP BY + AVG/SUM','피벗 테이블'],['JOIN','VLOOKUP'],['ORDER BY','정렬']])}
+${call('이제 SQL은 AI가 대신 써줍니다. 그래도 읽을 줄은 알아야 해요. AI가 쓴 쿼리에 WHERE wedding_id 조건이 빠졌는지 알아보는 건 PM의 눈입니다.')}
+`},
+{t:'SQL vs NoSQL',h:`
+<p>데이터베이스는 크게 두 계열입니다.</p>
+${tbl(['','SQL (관계형)','NoSQL (문서형)'],[['저장 방식','표와 행','폴더 안의 문서(JSON)'],['비유','회계 장부','개인별 서류철'],['강점','집계, 관계, 정확성','유연함, 단순 읽기 속도'],['약점','구조 바꾸기 번거로움','전체 집계·비교가 어려움'],['대표','Postgres, MySQL','Firestore, MongoDB']])}
+<p>amafoyer는 "전국 커플의 항목별 평균 비교"가 핵심 가치입니다. 장부 전체를 가로질러 집계해야 하니 SQL이 유리합니다.</p>
+${ana('🗂️','서류철 방식은 "재웅 커플 서류철 꺼내줘"는 빠른데, "모든 서류철에서 스냅 촬영 금액만 뽑아 평균 내줘"는 서류철을 전부 열어봐야 합니다. 그리고 연 만큼 돈을 냅니다.')}
+${call('요즘 Postgres는 JSON 칸(jsonb)도 지원합니다. AI가 읽은 견적서 원본처럼 모양이 제각각인 데이터는 JSON 칸에, 금액·항목 같은 핵심은 정식 칸에. 둘의 장점을 함께 쓸 수 있어요.')}
+`},
+{t:'좋은 데이터 설계 5원칙',h:`
+<p>화면은 나중에 얼마든지 고칠 수 있지만, 데이터 구조는 한번 쌓이면 바꾸기 매우 어렵습니다. 처음부터 이 다섯 가지만 지키세요.</p>
+${rows([['1','한 정보는 한 곳에만','하객 이름이 하객 표, 좌석 표, 축의금 표에 따로 적혀 있으면 개명 시 하나를 꼭 놓칩니다. 이름은 하객 표에만 두고 나머지는 id로 가리키세요. 이걸 정규화라고 합니다.'],['2','돈은 정수, 통화는 명시','1700000 (원). 해외 결혼식을 고려하면 통화 칸도 두세요.'],['3','지우지 말고 표시하기','삭제 대신 deleted_at(삭제 시각)을 적어둡니다. "실수로 지웠어요" 문의를 살려줍니다.'],['4','언제, 누가 남기기','created_at, updated_at, created_by. 금융권 감사 추적(audit trail)과 같은 원리입니다.'],['5','원본은 보존하기','견적서는 원본 파일 + AI 판독 결과 + 사용자 수정본을 모두 저장. 나중에 AI 성능을 평가하는 재료가 됩니다.']])}
+${call('RRP 업무에서 "데이터 출처와 변경 이력을 추적할 수 있느냐"를 따지셨던 것과 정확히 같은 감각입니다. 그 눈으로 스키마를 보시면 됩니다.','💡 컨설턴트의 무기')}
+`},
+{t:'amafoyer 설계도 (ERD)',h:`
+<p><b>ERD</b>는 테이블과 관계를 한 장에 그린 지도입니다. 아래는 amafoyer를 단순화한 모습이에요.</p>
+${fig(SVG.erd,'결혼식(weddings)이 중심이고, 나머지가 끈으로 매달립니다')}
+${rows([['👫','members','누가 이 결혼식의 멤버인지. 신랑·신부·플래너와 각자의 권한(역할).'],['🙋','guests','하객, 인원, 응답, 축의금. 측(신랑측/신부측)도 여기.'],['💰','budget_items','예산 항목과 실제 지출.'],['📄','quotes','견적서. 원본 파일 위치, AI 판독 결과, 사용자 확인 여부.'],['🏪','vendors','업체. 여러 결혼식에서 공유되는 정보라 별도 표.']])}
+${call('이 그림 한 장이 개발자에게도, Claude Code에게도 가장 강력한 지시서입니다. 기능 설명보다 ERD를 먼저 주면 결과물의 품질이 확 달라집니다.')}
+`}
+],quiz:[
+{q:'"업체 하나가 여러 결혼식, 결혼식 하나가 여러 업체" 관계는 어떻게 저장할까요?',o:['업체 표에 결혼식 id를 여러 개 적는다','결혼식 표에 업체 이름을 쉼표로 이어 적는다','계약 같은 중간 연결표를 만든다','하나의 큰 표에 모두 합친다'],a:2,e:'N:M은 중간 연결표로 1:N 두 개로 쪼갭니다. 연결표에는 계약 금액·날짜 같은 귀한 정보도 함께 담깁니다.'},
+{q:'견적 금액 "1,700,000원"을 저장할 가장 좋은 타입은?',o:['text (글자)','소수','integer (원 단위 정수)','timestamp'],a:2,e:'돈은 원 단위 정수로 저장합니다. 글자로 저장하면 합계를 못 내고, 소수는 미세한 오차가 생겨요.'},
+{q:'"견적 항목별 평균 금액"을 SQL로 구할 때 쓰는 GROUP BY는 엑셀의 무엇과 비슷할까요?',o:['VLOOKUP','피벗 테이블','셀 병합','조건부 서식'],a:1,e:'GROUP BY + AVG/SUM은 피벗 테이블입니다. 표끼리 잇는 JOIN이 VLOOKUP에 가깝습니다.'},
+{q:'사용자가 하객 한 명을 실수로 지웠다며 복구를 요청했습니다. 어떤 설계 덕분에 살릴 수 있을까요?',o:['정규화','soft delete (deleted_at 표시)','외래키','JSON 칸'],a:1,e:'진짜로 지우지 않고 "삭제됨" 시각만 적어두는 soft delete 덕분입니다.'}
+]},
+
+{id:'c3',emoji:'🔐',title:'인증과 보안',sub:'로그인, 권한, RLS, 비밀키, 개인정보',min:30,lessons:[
+{t:'인증과 인가는 다른 일',h:`
+<p>보안 대화에서 가장 많이 섞이는 두 단어입니다. 호텔로 생각하면 명확해요.</p>
+${rows([['🪪','인증 (Authentication): 너 누구야?','프런트에서 신분증을 확인하는 일. 로그인이 여기에 해당합니다.'],['🔑','인가 (Authorization): 넌 뭘 할 수 있어?','받은 카드키로 내 방만 열리고, 남의 방과 직원 구역은 안 열리는 것.']])}
+<p>amafoyer에 대입하면 이렇습니다.</p>
+${tbl(['상황','인증? 인가?'],[['카카오로 로그인','인증'],['내 결혼식 데이터만 보기','인가'],['플래너는 예산은 보되 축의금은 못 보기','인가 (역할별 권한)'],['신랑측은 신부측 축의금을 못 보기','인가']])}
+${call('인가 규칙은 기획자가 정해야 하는 영역입니다. "누가 무엇을 보고, 무엇을 고칠 수 있는가"를 역할 × 데이터 표로 만들어 개발자에게 주세요. 이 표가 없으면 개발자가 추측으로 채웁니다.')}
+`},
+{t:'로그인 방식과 입장 팔찌(토큰)',h:`
+${rows([['📧','이메일 + 비밀번호','가장 전통적. 비밀번호 분실 처리까지 만들어야 해서 번거롭습니다.'],['🟡','소셜 로그인 (카카오, 애플, 구글)','"카카오가 이 사람 맞다고 보증해줄게요" 방식. OAuth라는 표준을 씁니다. 한국 서비스는 카카오 로그인이 사실상 필수.'],['✉️','매직 링크 / 인증번호','비밀번호 없이 메일이나 문자로 받은 링크·번호로 로그인.']])}
+<p>로그인에 성공하면 서버는 <b>토큰</b>이라는 입장 팔찌를 채워줍니다. 그다음부터는 요청할 때마다 팔찌만 보여주면 돼요. 팔찌에는 유효기간이 있어서 시간이 지나면 다시 로그인해야 합니다.</p>
+${ana('🎟️','놀이공원 자유이용권 팔찌와 같습니다. 입구에서 한 번 표를 확인하고, 그다음엔 놀이기구마다 팔찌만 보여주죠. 팔찌를 잃어버리면(탈취되면) 남이 내 대신 탈 수 있으니 유효기간을 짧게 둡니다.')}
+${warn('비밀번호 저장이나 로그인 시스템을 직접 만들지 마세요. Supabase 같은 BaaS의 인증 기능을 쓰면 수십 년간 축적된 보안 노하우를 그대로 빌려 쓰는 셈입니다.')}
+`},
+{t:'RLS: 창고 앞의 문지기',h:`
+<p><b>RLS(Row Level Security, 행 단위 보안)</b>는 "이 사람은 이 행만 볼 수 있다"는 규칙을 데이터베이스 자체에 박아두는 기능입니다.</p>
+<pre class="code">-- 규칙 이름: 내 결혼식 하객만 보기
+CREATE POLICY "멤버만 조회"
+ON guests FOR SELECT
+USING (wedding_id IN
+  (SELECT wedding_id FROM members
+   WHERE user_id = auth.uid()));</pre>
+<div class="trans">→ 하객 행은, 지금 로그인한 사람이 그 결혼식의 멤버일 때만 보여준다</div>
+<p>로그인한 사람을 바꾸고, RLS를 껐다 켜보세요.</p>
+${W('w_rls')}
+${call('앱 코드에 "내 결혼식만 가져와" 조건을 깜빡 빠뜨려도, RLS가 켜져 있으면 DB가 막습니다. 자물쇠를 두 개 다는 셈이에요. 사람이 짠 코드는 언젠가 반드시 실수하기 때문에 이 이중 잠금이 결정적입니다.')}
+${warn('RLS를 끈 채 출시하는 건 금고 문을 열어두고 영업하는 것과 같습니다. 실제로 이 실수로 데이터가 통째로 노출된 서비스가 많아요. 출시 전 체크리스트 1번에 넣으세요.')}
+`},
+{t:'비밀키는 주방 밖으로 나가면 안 된다',h:`
+<p>외부 서비스(AI, 결제, 알림톡)를 쓰려면 <b>API 키</b>가 필요합니다. API 키는 회사 법인카드와 같아요. 이걸 가진 사람은 누구든 내 돈으로 결제할 수 있습니다.</p>
+${tbl(['키 종류','비유','어디에 두나'],[['공개용 키 (publishable)','손님용 출입증','브라우저에 둬도 됨. 단, RLS가 지켜준다는 전제'],['관리자 키 (secret / service role)','마스터키','서버에만. RLS도 무시하고 다 열림'],['AI·결제 API 키','법인카드','서버에만']])}
+<p>비밀키는 코드에 직접 적지 않고 <b>환경변수</b>(.env)라는 별도 금고에 넣습니다. 코드는 "금고의 3번 칸을 써라"라고만 말하는 거죠.</p>
+${ana('💳','AI API 키를 브라우저 코드에 넣으면, 누군가 F12로 꺼내서 자기 서비스에 씁니다. 다음 달 청구서에 수백만 원이 찍혀 있을 수 있어요. 실제로 자주 일어나는 사고입니다.')}
+${ask('🔍 AI가 짠 코드를 받으면 꼭 물어보세요',[['"이 키, 프론트엔드 코드에 들어가 있나요?"',''],['".env 파일이 GitHub에 올라가지 않게 막혀 있나요?"','.gitignore라는 목록에 들어가 있어야 합니다.']])}
+`},
+{t:'하객 링크와 개인정보',h:`
+<p>하객은 로그인 없이 <b>amafoyer.kr/i/9fk2a</b> 같은 링크로 들어옵니다. 이 경우 <b>링크 자체가 열쇠</b>입니다.</p>
+${rows([['🎲','추측할 수 없게','/i/1, /i/2처럼 순번이면 숫자만 바꿔서 남의 청첩장을 엽니다. 무작위 문자열을 쓰세요.'],['🔁','재발급할 수 있게','링크가 엉뚱한 곳에 퍼지면 새 링크로 바꾸고 옛 링크는 막습니다.'],['🔍','보이는 범위는 최소로','하객 링크로는 청첩장과 내 응답만. 다른 하객 명단·축의금은 절대 안 보이게.']])}
+<h3>개인정보는 "왜 모으는지" 표부터</h3>
+${tbl(['수집 항목','왜 필요한가','없으면?'],[['하객 이름','명단 관리','서비스 불가'],['하객 전화번호','알림톡 발송','알림톡 기능만 빠짐'],['축의금 금액','장부 기능','장부 기능만 빠짐'],['하객 주소','?','정말 필요한지 재검토']])}
+${call('개인정보보호법의 기본 원칙은 "필요한 만큼만 모으기"입니다. 법률 검토는 전문가에게 맡기더라도, 무엇을 왜 모으는지 표를 만드는 건 PM의 일입니다. 축의금은 금전 정보라 특히 민감하게 다루세요. 외부 AI에 개인정보를 보낸다면 처리방침에 고지도 필요합니다.')}
+`}
+],quiz:[
+{q:'신랑측 계정으로는 신부측 축의금을 볼 수 없게 하는 것은?',o:['인증','인가','암호화','배포'],a:1,e:'로그인한 사람이 "무엇을 할 수 있는지"를 정하는 것이니 인가입니다.'},
+{q:'Claude API 키를 둘 곳으로 맞는 것은?',o:['프론트엔드 JavaScript 코드','서버의 환경변수','GitHub README','하객 링크 주소'],a:1,e:'비밀키는 서버의 환경변수(금고)에만 둡니다. 브라우저나 GitHub에 있으면 누구나 꺼내 쓸 수 있어요.'},
+{q:'하객 링크 주소로 가장 안전한 형식은?',o:['amafoyer.kr/i/1','amafoyer.kr/i/이지민','amafoyer.kr/i/9fk2aX7qLm','amafoyer.kr/i/W-001'],a:2,e:'추측할 수 없는 무작위 문자열이어야 합니다. 순번이나 이름은 바꿔 넣기만 하면 남의 페이지가 열려요.'},
+{q:'RLS의 가장 큰 가치는?',o:['화면이 빨라진다','앱 코드에서 실수해도 DB가 한 번 더 막아준다','저장 공간을 아낀다','로그인을 대신해준다'],a:1,e:'보안 규칙을 DB 자체에 박아둬서, 코드에서 조건을 빠뜨려도 데이터가 새지 않습니다. 이중 잠금이에요.'}
+]},
+
+{id:'c4',emoji:'🏗️',title:'아키텍처와 인프라',sub:'부품 지도, 배포, 비용, 기술부채',min:35,lessons:[
+{t:'아키텍처는 되돌리기 비싼 결정의 묶음',h:`
+<p>집으로 치면 벽지 색은 아키텍처가 아니고, 기둥 위치는 아키텍처입니다. 기준은 하나예요. <b>나중에 바꾸는 데 얼마나 드는가.</b></p>
+${fig(SVG.matrix,'오른쪽 위에 있는 결정에만 시간을 쓰세요')}
+${ana('🚪','아마존이 쓰는 비유가 있습니다. 들어갔다 다시 나올 수 있는 "양방향 문"은 빨리 결정하고, 한번 들어가면 못 나오는 "한 방향 문"은 천천히 결정하라.')}
+${call('amafoyer의 한 방향 문은 셋입니다. 데이터 구조, 인증 방식, 어느 플랫폼에 묶이는가(lock-in). 반대로 화면 디자인과 문구는 매주 바꿔도 됩니다. 회의 시간을 어디에 쓸지 이 기준으로 배분하세요.')}
+`},
+{t:'부품 지도 한눈에 보기',h:`
+<p>amafoyer를 이루는 부품들입니다. 각 부품이 식당의 무엇인지 연결해보세요.</p>
+${fig(SVG.arch,'괄호 안 숫자는 관련 챕터입니다')}
+${rows([['🌐','도메인과 DNS','amafoyer.kr이라는 간판과, 그 간판이 실제 어느 건물인지 알려주는 전화번호부.'],['☁️','호스팅과 CDN (Vercel)','화면 파일을 배달하는 회사. 전국 지점에 사본을 둬서 어디서 열어도 빠릅니다.'],['🏢','BaaS (Supabase)','인증, DB, 저장소를 묶어 빌려주는 임대 주방.'],['⚡','서버리스 함수','필요할 때만 출근하는 요리사. AI 호출, 결제 확인처럼 비밀키가 필요한 일을 여기서 합니다.'],['🤝','외부 API','협력 업체. AI, 알림톡, 결제를 직접 만들지 않고 빌려 씁니다.']])}
+`},
+{t:'코드가 사용자에게 가는 길',h:`
+${fig(SVG.deploy,'이 흐름을 배포 파이프라인이라고 부릅니다')}
+<p><b>Git</b>은 "견적서_최종_진짜최종_v3.xlsx" 문제를 끝내는 도구입니다. 파일 이름 대신 저장 시점마다 기록이 남고, 언제든 그때로 돌아갈 수 있어요.</p>
+${tbl(['Git 용어','비유'],[['커밋 (commit)','저장 시점 스냅샷 + 한 줄 메모'],['브랜치 (branch)','원본은 두고 사본에서 작업'],['머지 (merge)','사본 작업을 원본에 합치기'],['PR (pull request)','"이거 합쳐도 될까요?" 검토 요청'],['GitHub','Git 기록을 보관하는 온라인 금고']])}
+<h3>환경은 세 개로 나눕니다</h3>
+${rows([['💻','개발 (local)','내 컴퓨터. 마음껏 부숴도 되는 연습장.'],['🧪','미리보기 / 스테이징','실제와 똑같은 리허설 무대. Vercel은 PR마다 미리보기 주소를 자동으로 만들어줍니다.'],['🚀','운영 (production)','실제 고객이 쓰는 곳. 여기서는 실험하지 않습니다.']])}
+${warn('운영 데이터베이스에서 테스트하지 마세요. 실제 커플의 하객 명단이 섞이거나 지워질 수 있습니다. 테스트용 DB를 따로 두는 게 원칙입니다.')}
+`},
+{t:'만들까, 빌릴까',h:`
+${tbl(['','직접 구축','BaaS (Supabase 등)','노코드 (Bubble 등)'],[['첫 버전 속도','느림','빠름','가장 빠름'],['초기 비용','높음','무료부터','월 수만 원부터'],['커졌을 때','자유로움','대부분 OK','느려지고 비싸짐'],['나가기 쉬운가','완전 자유','Postgres라 가능','사실상 불가'],['비개발자 난이도','매우 어려움','AI 도움이면 가능','쉬움']])}
+${call('비개발자 + AI 코딩 도구 조합에서는 BaaS가 균형점입니다. 노코드는 "이 아이디어가 먹히나" 2주 검증용으로만 쓰고, 본 제품은 나갈 수 있는 구조 위에 지으세요.')}
+${ana('🏠','lock-in은 전세 계약의 특약과 같습니다. 들어갈 땐 편한데, 나갈 때 위약금이 얼마인지 미리 봐야 합니다. "이 데이터를 통째로 들고 나올 수 있나?"가 그 위약금을 묻는 질문이에요.')}
+`},
+{t:'돈은 어디로 나가나',h:`
+<p>대부분의 서비스가 <b>무료 티어 → 사용량 과금</b> 구조입니다. 초기엔 월 몇만 원 이하로 시작할 수 있어요. 비용이 커지는 곳은 정해져 있습니다.</p>
+${rows([['🖼️','파일 저장과 전송','청첩장 사진, 견적서 PDF. 용량과 다운로드 횟수만큼 과금.'],['🤖','AI 호출','가장 변동이 큽니다. 기능 설계에 따라 10배씩 차이 나요. 7장에서 직접 계산해봅니다.'],['💬','알림톡·문자','건당 과금. 하객 200명에게 3번 보내면 600건.'],['🗄️','DB','데이터 양과 동시 접속. 초기엔 거의 신경 쓸 필요 없음.']])}
+${call('"사용자 1명(커플 1쌍)당 원가"를 계산해두세요. 단위 경제(unit economics)입니다. 이게 없으면 사용자가 늘수록 적자가 커지는지 알 수 없어요. 베이커리 원가 계산과 똑같은 감각입니다.')}
+`},
+{t:'기술부채는 대출이다',h:`
+<p>빨리 출시하려고 대충 만든 코드는 <b>대출</b>과 같습니다. 당장은 빨리 갈 수 있지만, 이후 모든 수정이 느려지는 <b>이자</b>가 붙어요.</p>
+${tbl(['좋은 부채','나쁜 부채'],[['검증 전 화면을 대충 만들기','데이터 구조를 대충 만들기'],['관리자 화면 없이 DB를 직접 보기','RLS 없이 출시하기'],['디자인 시스템 없이 시작','비밀키를 코드에 박아두기'],['갚을 계획이 있음','쌓이는 줄도 모름']])}
+${call('원칙은 간단합니다. 화면은 대출해도 되고, 데이터와 보안은 대출하면 안 됩니다. 앞의 것은 이자가 싸고, 뒤의 것은 사채입니다.')}
+`}
+],quiz:[
+{q:'다음 중 "한 방향 문"에 해당하는 결정은?',o:['버튼 문구','데이터 구조','아이콘 모양','로딩 애니메이션'],a:1,e:'데이터 구조는 한번 쌓이면 바꾸기 매우 비쌉니다. 나머지는 언제든 바꿀 수 있는 양방향 문이에요.'},
+{q:'AI API 호출 같은 비밀 작업은 어디서 처리하나요?',o:['브라우저','서버리스 함수','CDN','DNS'],a:1,e:'비밀키가 필요한 일은 서버 쪽(서버리스 함수)에서 처리합니다.'},
+{q:'새 기능을 실제 고객 전에 시험해볼 곳은?',o:['운영 환경','미리보기/스테이징 환경','고객 피드백 게시판','DNS'],a:1,e:'운영과 똑같이 생긴 리허설 무대에서 먼저 확인합니다.'},
+{q:'노코드 도구를 본 제품으로 쓸 때 가장 큰 리스크는?',o:['디자인이 못생김','나갈 수 없음 (lock-in)','로그인이 안 됨','모바일에서 안 보임'],a:1,e:'그 플랫폼 안에서만 돌아가서, 나중에 제대로 만들려면 처음부터 다시 해야 합니다.'}
+]},
+
+{id:'c5',emoji:'🧠',title:'LLM 이해하기',sub:'토큰, 컨텍스트, 환각, 모델 선택',min:45,lessons:[
+{t:'LLM은 엄청나게 똑똑한 자동완성',h:`
+<p>LLM(대규모 언어 모델)은 방대한 글을 읽으며 <b>"다음에 올 말"을 맞히는 연습</b>을 한 프로그램입니다. 그 연습을 엄청난 규모로 하다 보니 문법, 지식, 추론 패턴까지 익혔어요.</p>
+<p>답변은 한 조각씩 확률로 뽑아 이어 붙인 결과입니다. 직접 해보세요.</p>
+${W('w_next')}
+<p><b>temperature</b>는 "얼마나 모험할지"를 정하는 손잡이입니다. 낮으면 늘 1등 단어만 고르고(일관), 높으면 2~3등도 고릅니다(다양).</p>
+${call('견적서 금액 읽기는 temperature를 낮게, 청첩장 문구 아이디어는 높게. 같은 모델도 손잡이 하나로 성격이 달라집니다.')}
+`},
+{t:'토큰: AI의 글자 단위이자 요금 단위',h:`
+<p>모델은 글을 <b>토큰</b>이라는 조각으로 잘라서 읽습니다. 영어는 단어 하나가 대략 1토큰, 한국어는 글자 하나가 대략 1토큰 안팎입니다(모델마다 다름).</p>
+<p>요금, 속도, 한 번에 넣을 수 있는 양이 전부 토큰으로 계산됩니다. 사진도 크기에 따라 토큰으로 환산돼요.</p>
+${W('w_tok')}
+${call('같은 내용이라도 한국어가 영어보다 토큰을 더 쓰는 편입니다. 내부 지시문(시스템 프롬프트)은 영어로, 사용자에게 보이는 결과만 한국어로 받는 방식도 비용을 아끼는 방법이에요.')}
+`},
+{t:'컨텍스트 윈도우: AI의 책상',h:`
+<p>모델이 한 번에 볼 수 있는 분량을 <b>컨텍스트 윈도우</b>라고 합니다. 책상 크기라고 보면 돼요. 요즘 모델은 책 몇 권 분량까지 올릴 수 있습니다.</p>
+${fig(SVG.ctx,'')}
+<p>여기서 가장 중요한 사실이 있습니다. <b>모델은 기억이 없습니다.</b> 채팅에서 앞 대화를 기억하는 것처럼 보이는 건, 앱이 매번 지난 대화 전체를 책상에 다시 올려서 보내기 때문이에요.</p>
+${ana('📞','매번 처음 통화하는 상담원에게 "지난번 통화 녹취록"을 통째로 읽어주고 질문하는 것과 같습니다. 대화가 길어질수록 읽어줄 분량(=비용)이 늘어나죠.')}
+${call('책상이 넓다고 다 펼쳐놓으면 오히려 핵심을 놓칩니다. 이번 작업에 필요한 것만 골라 올리는 기술을 "컨텍스트 엔지니어링"이라고 부릅니다. 프롬프트 문장보다 이게 결과를 더 크게 좌우해요.')}
+`},
+{t:'환각: 자신만만한 오답',h:`
+<p>LLM은 그럴듯한 다음 말을 만드는 기계라서, 모르는 것도 아는 것처럼 말할 때가 있습니다. 이걸 <b>환각(hallucination)</b>이라고 합니다.</p>
+${ana('🎤','발표 중 모르는 질문을 받고도 "네, 그건 대략 이렇습니다"라고 매끄럽게 넘어가는 신입을 떠올려보세요. 말투가 자신 있다고 내용이 맞는 건 아닙니다.')}
+<p>예를 들어 "강남 OO웨딩홀 대관료"를 물으면, 실제 자료가 없어도 그럴싸한 숫자를 지어낼 수 있어요. 대응 방법은 네 가지입니다.</p>
+${rows([['📄','근거를 직접 주기','"이 견적서 안에서만 답해"처럼 자료를 함께 넣습니다. 6장의 RAG가 이 원리.'],['🙅','모르면 모른다고 하게','지시문에 "확실하지 않으면 null로 둬"를 넣고, 원문 근거 위치를 같이 달라고 합니다.'],['🧮','값을 검사하기','"스냅 촬영 1,700만 원"처럼 상식 범위를 벗어나면 자동으로 경고.'],['👀','사람이 확인하기','돈이 걸린 결과는 사용자가 "맞아요"를 눌러야 저장.']])}
+${call('환각은 버그가 아니라 성질입니다. 없애는 게 아니라 관리하는 대상이에요. 그래서 AI 기능 설계의 절반은 "틀렸을 때 어떻게 되는가"를 정하는 일입니다.')}
+`},
+{t:'모델 고르기: 파트너와 주니어',h:`
+${tbl(['크기','특징','어울리는 일'],[['대형 (예: Claude Opus급)','가장 똑똑, 느리고 비쌈','복잡한 판단, 어려운 코딩, 긴 문서 분석'],['중형 (예: Sonnet급)','균형','대부분의 제품 기능, 견적서 판독'],['소형 (예: Haiku급)','빠르고 저렴','분류, 태깅, 대량 처리']])}
+${ana('👔','컨설팅 펌에서 파트너에게 엑셀 서식 정리를 시키지 않죠. 반대로 주니어에게 고객사 전략 결론을 맡기지도 않고요. 모델도 일의 난이도에 맞게 배치합니다.')}
+<p>요즘 모델은 대부분 <b>멀티모달</b>입니다. 글뿐 아니라 사진과 PDF도 읽어요. 카톡으로 받은 견적서 사진을 바로 넣을 수 있다는 뜻입니다.</p>
+${call('순서는 "위에서 아래로"입니다. 먼저 가장 좋은 모델로 이 일이 가능한지 확인하고, 되면 더 싼 모델로 내려가며 어디까지 품질이 유지되는지 봅니다. 처음부터 싼 모델로 시작하면 "AI로는 안 되는 일"로 오판하기 쉬워요.')}
+`},
+{t:'앱이 AI를 부르는 방법',h:`
+<p>앱은 1장에서 본 API 주문서와 똑같은 방식으로 AI를 부릅니다. 단순화하면 이렇게 생겼어요.</p>
+<pre class="code">{
+  "model": "claude-sonnet-...",
+  "system": "너는 웨딩 견적서 판독 담당이다.
+             금액은 원 단위 정수로...",
+  "messages": [
+    { "role": "user",
+      "content": [ 견적서 사진, "항목별로 뽑아줘" ] }
+  ],
+  "max_tokens": 1000
+}</pre>
+${rows([['📋','system','업무 매뉴얼. 역할, 규칙, 출력 형식. 매번 같이 들어갑니다.'],['🙋','user','이번 요청. 사진, 질문.'],['🤖','assistant','AI의 답. 대화가 이어지면 이전 답도 다시 넣어 보냅니다.'],['✂️','max_tokens','답변 길이 상한. 비용 안전장치.']])}
+${call('비용 = 입력 토큰 + 출력 토큰. 보통 출력 토큰 단가가 입력보다 몇 배 비쌉니다. 그래서 "길게 설명해줘"보다 "이 양식에 값만 채워줘"가 훨씬 쌉니다. 그리고 이 호출은 반드시 서버리스 함수에서 합니다. 3장의 법인카드, 기억하시죠?')}
+`}
+],quiz:[
+{q:'채팅 AI가 앞 대화 내용을 "기억"하는 진짜 이유는?',o:['대화할 때마다 모델이 새로 학습해서','앱이 매번 이전 대화 전체를 다시 보내서','사용자 컴퓨터에 저장돼서','모델 안에 저장 공간이 있어서'],a:1,e:'모델 자체는 기억이 없습니다. 앱이 매 요청마다 지난 대화를 책상에 다시 올려 보내는 것이에요. 그래서 대화가 길수록 비용이 늘어납니다.'},
+{q:'견적서에서 금액을 뽑아내는 기능의 temperature 설정은?',o:['낮게','높게','최대로','상관없음'],a:0,e:'정확히 같은 답이 나와야 하는 추출 작업은 낮게 둡니다. 창작은 높게.'},
+{q:'환각을 가장 직접적으로 줄이는 방법은?',o:['질문을 짧게 한다','근거 자료를 함께 주고 그 안에서만 답하게 한다','temperature를 높인다','답변을 굵은 글씨로 받는다'],a:1,e:'모델이 지어낼 여지를 없애려면 근거를 책상 위에 직접 올려주는 게 가장 효과적입니다.'},
+{q:'하루 1만 건의 하객 메시지를 "축하/문의/불참" 셋으로 분류하려면?',o:['대형 모델','소형 모델','파인튜닝 필수','사람이 직접'],a:1,e:'단순 분류를 대량으로 하는 일은 빠르고 저렴한 소형 모델이 적합합니다.'}
+]},
+
+{id:'c6',emoji:'🛠️',title:'AI 기능 설계하기',sub:'자리 찾기, 프롬프트, RAG, 에이전트',min:45,lessons:[
+{t:'AI를 넣을 자리 찾기',h:`
+<p>AI를 넣을지는 세 가지 질문으로 판단합니다.</p>
+${rows([['1','정해진 규칙으로 처리할 수 있나?','된다면 AI 필요 없습니다. 규칙은 싸고, 빠르고, 항상 같은 답을 냅니다.'],['2','입력이 제각각인가?','사진, 손글씨, 자유로운 문장처럼 모양이 무한하면 AI의 자리입니다.'],['3','틀렸을 때 사람이 확인하거나 되돌릴 수 있나?','안 된다면 아직 AI에게 맡기면 안 됩니다.']])}
+<p>amafoyer 기능 후보들을 직접 판정해보세요.</p>
+${W('w_where')}
+`},
+{t:'프롬프트는 업무 지시서다',h:`
+<p>프롬프트는 신입에게 일을 맡길 때 쓰는 업무 지시서와 똑같습니다. 컨설팅 SOW를 써보셨다면 이미 절반은 아시는 거예요.</p>
+${rows([['🎭','역할','"너는 웨딩 견적서 판독 담당이다"'],['🗺️','맥락','"한국 웨딩 업체 견적서다. 항목명이 업체마다 다르다"'],['🎯','과업','"항목, 금액, 추가금 조건을 뽑아라"'],['📐','형식','"아래 JSON 양식으로만 답해라"'],['🧪','예시','"본식 촬영, DVD 포함 스냅 → 모두 본식스냅으로 분류"']])}
+${W('w_prompt')}
+${call('프롬프트도 코드처럼 관리하세요. 버전 번호를 붙이고, 바꿀 때마다 7장의 시험지(eval)로 성능을 다시 잽니다. "어제는 잘 됐는데 오늘은 이상해요"의 대부분이 기록 없이 고친 프롬프트 때문입니다.')}
+`},
+{t:'구조화 출력: AI의 답을 데이터로',h:`
+<p>앱에 필요한 건 멋진 문장이 아니라 <b>DB 칸에 바로 들어갈 값</b>입니다. 그래서 AI에게 정해진 양식(JSON 스키마)으로만 답하라고 합니다. 요즘 모델은 양식을 강제하는 기능도 제공해요.</p>
+<pre class="code">{
+  "vendor": "OO스튜디오",
+  "items": [
+    {
+      "category": "본식스냅",
+      "original_label": "DVD 포함 스냅",
+      "amount": 1700000,
+      "extra_conditions": "원본 별도",
+      "confidence": 0.94,
+      "source": "2쪽 3번째 줄"
+    }
+  ],
+  "total": 1700000
+}</pre>
+${rows([['🏷️','original_label','업체가 쓴 원래 이름. 표준 항목(category)과 같이 저장해야 나중에 매핑을 개선할 수 있어요.'],['📊','confidence','AI의 확신도. 낮으면 화면에서 노란색으로 표시.'],['📍','source','어디서 읽었는지. 사용자가 원본과 대조할 때 씁니다.']])}
+${call('confidence와 source 칸은 비용이 거의 안 들면서 7장의 "사람 확인" 화면을 바로 가능하게 만듭니다. 스키마를 정할 때 처음부터 넣어두세요.')}
+`},
+{t:'RAG: 오픈북 시험',h:`
+<p>모델은 우리 회사 데이터를 모릅니다. 학습할 때 본 적이 없으니까요. <b>RAG(검색 증강 생성)</b>는 질문이 들어오면 관련 자료를 먼저 찾아서, 질문과 함께 책상에 올려주는 방식입니다.</p>
+${fig(SVG.rag,'외워서 푸는 시험이 아니라 오픈북 시험')}
+<p>여기서 "의미로 검색"을 가능하게 하는 게 <b>임베딩</b>입니다. 문장을 의미 좌표로 바꾸는 기술이에요. "본식스냅"과 "본식 촬영"은 글자는 달라도 좌표가 가까워서 같이 찾아집니다.</p>
+${ana('🗺️','임베딩은 모든 단어에 지도 좌표를 찍는 것과 같습니다. "웨딩홀"과 "예식장"은 같은 동네에, "웨딩홀"과 "자동차"는 먼 동네에 찍혀요. 검색은 "질문과 가장 가까운 동네의 자료"를 가져오는 일입니다.')}
+${call('Supabase(Postgres)는 pgvector라는 확장으로 의미 검색도 됩니다. 별도 벡터 DB 없이 한 곳에서 해결할 수 있어 구조가 단순해져요. 단, RAG는 "새 지식"을 줄 때 쓰는 것이지 말투나 형식을 바꾸는 용도가 아닙니다.')}
+`},
+{t:'도구 사용과 에이전트',h:`
+<p>LLM 혼자서는 글만 씁니다. <b>도구 사용(tool use)</b>은 AI에게 손발을 달아주는 것이에요. AI가 "DB에서 하객 수를 조회해야겠다"고 판단하면, 앱이 실제로 실행하고 결과를 돌려줍니다.</p>
+<p>이걸 목표를 이룰 때까지 스스로 반복하게 하면 <b>에이전트</b>가 됩니다.</p>
+${fig(SVG.agent,'Claude Code가 코드를 읽고, 고치고, 실행하고, 오류를 보고 다시 고치는 것이 바로 이 루프')}
+<p><b>MCP</b>는 AI와 외부 서비스(구글 드라이브, 캘린더, 노션 등)를 잇는 표준 플러그입니다. USB-C처럼 한 번 규격을 맞추면 어떤 AI에도 꽂을 수 있어요.</p>
+${warn('에이전트는 강력하지만 경로를 예측하기 어렵습니다. 돈을 쓰거나, 데이터를 지우거나, 외부로 메시지를 보내는 행동은 반드시 사람의 승인을 받게 설계하세요.')}
+`},
+{t:'하네스: 꽉 묶을까, 풀어줄까',h:`
+<p>지난번 답변에서 다룬 <b>하네스</b>는 모델 주변의 보조 장치 일체입니다. 설계 방식은 스펙트럼 위에 있어요.</p>
+${tbl(['','워크플로 (꽉 묶음)','에이전트 (풀어줌)'],[['방식','순서를 사람이 정함','목표만 주고 AI가 판단'],['장점','예측 가능, 검증 쉬움','유연, 예상 못 한 문제도 해결'],['단점','모델이 좋아져도 그대로','비용·시간 들쭉날쭉'],['어울리는 일','형식 고정, 돈·규제 관련','탐색, 코딩, 리서치']])}
+<p>원칙은 단순합니다.</p>
+${rows([['1','가장 단순한 것부터','"사진 주고 이 JSON으로 뽑아줘" 한 번 호출로 시작.'],['2','실패를 모으고 그 부분만 보강','안 되는 유형이 쌓이면 그 유형만 위한 규칙이나 단계를 추가.'],['3','풀어도 검증은 남긴다','하네스를 푸는 건 단계를 줄이는 것이지, 사람 확인을 없애는 게 아닙니다.']])}
+`},
+{t:'파인튜닝은 마지막 카드',h:`
+<p>"우리 데이터로 AI를 학습시키자"는 말이 자주 나옵니다. 대부분은 필요 없어요.</p>
+${tbl(['문제','해법','비유'],[['회사 고유 지식이 필요','RAG','참고자료 지급'],['형식, 말투, 판단 기준을 맞추고 싶음','프롬프트 + 예시','업무 지시서 보강'],['같은 일을 대량으로 싸고 빠르게','(데이터가 충분할 때) 파인튜닝 검토','재교육 프로그램']])}
+${call('순서는 프롬프트 → RAG → 파인튜닝입니다. 대부분 앞의 두 단계에서 끝납니다. 누군가 파인튜닝을 먼저 말하면 "프롬프트와 RAG로는 왜 안 되나요?"라고 물어보세요.')}
+`}
+],quiz:[
+{q:'"식대 = 참석 인원 × 1인 단가" 계산에 AI가 필요할까요?',o:['필요하다, 정확도가 오른다','필요 없다, 규칙으로 충분하다','파인튜닝이 필요하다','RAG가 필요하다'],a:1,e:'정해진 규칙으로 되는 일은 규칙으로 합니다. 싸고, 빠르고, 항상 같은 답을 냅니다.'},
+{q:'매달 바뀌는 웨딩홀 가격 정보를 AI 답변에 반영하려면?',o:['파인튜닝','RAG','temperature 올리기','더 큰 모델'],a:1,e:'새 지식은 검색해서 책상에 올려주는 RAG가 정답입니다. 파인튜닝은 매달 재학습해야 해요.'},
+{q:'AI가 읽은 견적서 결과를 DB에 바로 저장하려면?',o:['자유로운 문장으로 받는다','구조화 출력(JSON 양식)으로 받는다','이미지로 받는다','음성으로 받는다'],a:1,e:'DB 칸에 그대로 들어갈 수 있게 정해진 양식으로 받습니다.'},
+{q:'에이전트에게 업체 계약금 결제를 맡길 때 반드시 필요한 것은?',o:['더 큰 모델','사람의 승인 단계','높은 temperature','긴 프롬프트'],a:1,e:'돈을 쓰거나 지우거나 밖으로 보내는 행동은 사람 승인을 거치게 설계합니다.'}
+]},
+
+{id:'c7',emoji:'📏',title:'품질, 평가, 운영',sub:'Eval, 사람 확인, 비용, 속도',min:30,lessons:[
+{t:'Eval: AI 기능의 시험지',h:`
+<p>AI 기능은 <b>"돌아간다"와 "잘 된다"가 다릅니다.</b> 데모에서 세 장 잘 읽었다고 실제 천 장을 잘 읽는 건 아니에요.</p>
+<p>그래서 <b>eval(평가)</b>을 만듭니다. 실제 견적서 50장과 사람이 만든 정답표가 시험지예요. 프롬프트나 모델을 바꿀 때마다 이 시험을 다시 봅니다.</p>
+${tbl(['지표','뜻'],[['항목 분류 정확도','표준 항목을 맞게 골랐나'],['금액 완전 일치율','숫자가 1원도 안 틀렸나'],['누락률','있는 항목을 빠뜨렸나'],['처리 시간','한 장에 몇 초'],['건당 비용','한 장에 몇 원']])}
+${ana('🔍','감사(audit)의 표본 점검과 같은 원리입니다. 전수 확인은 못 해도, 잘 고른 표본으로 정기적으로 점검하면 품질이 어디로 가는지 압니다.')}
+${call('시험지 없이 프롬프트를 고치는 건 눈 감고 운전하는 것과 같습니다. 한 유형을 고치면 다른 유형이 조용히 깨지거든요(회귀). 시험지는 50장으로 시작해도 충분합니다.')}
+`},
+{t:'사람이 확인하는 설계',h:`
+<p>돈이 걸린 AI 결과는 사람 확인을 거쳐야 합니다. 핵심은 <b>확인을 귀찮지 않게</b> 만드는 거예요.</p>
+${fig(SVG.hitl,'확신도에 따라 확인의 무게를 다르게')}
+${rows([['🪞','원본과 나란히','왼쪽에 견적서 사진, 오른쪽에 AI 결과. 눈만 옮기면 대조됩니다.'],['🟨','의심 칸만 강조','확신도가 낮은 칸만 노란색. 전부 다시 보게 하지 마세요.'],['👆','한 번에 "맞아요"','다 맞으면 버튼 하나로 끝.']])}
+${call('사용자가 고친 기록은 공짜 정답 데이터입니다. 이게 쌓이면 시험지가 커지고, 어떤 업체 양식에서 AI가 자주 틀리는지 보입니다. 사람 확인은 비용이 아니라 데이터 수집 장치예요.')}
+`},
+{t:'비용 직접 계산해보기',h:`
+<p>견적서 판독 기능의 월 비용을 계산해봅시다. 값을 바꿔보며 어떤 숫자가 비용을 크게 움직이는지 확인하세요.</p>
+${W('w_cost')}
+${call('대부분 AI 비용은 생각보다 작고, 알림톡이나 사람 인건비가 더 큽니다. 그래도 "사용자당 원가"는 꼭 숫자로 갖고 계세요. 투자자도, 가격 정책도 결국 이 숫자를 묻습니다.')}
+`},
+{t:'느린 AI를 빠르게 느끼게',h:`
+<p>AI 응답은 수 초에서 수십 초가 걸립니다. 기다림 자체는 못 줄여도 <b>체감</b>은 줄일 수 있어요.</p>
+${rows([['💧','스트리밍','답이 다 만들어질 때까지 기다리지 않고, 글자가 흘러나오게 보여주기.'],['📶','진행 상황 보여주기','"항목 읽는 중 3/8"처럼 무엇을 하고 있는지 알려주기.'],['🔔','기다리지 않게 하기','업로드 후 다른 일을 하게 두고, 끝나면 알림. 견적서 판독에 딱 맞습니다.'],['♻️','캐싱','같은 파일을 다시 올리면 저장된 결과를 즉시 보여주기.']])}
+${call('토스가 송금 화면에서 하는 일과 같습니다. 실제 처리 시간보다 "지금 무슨 일이 일어나고 있는지"를 보여주는 게 신뢰를 만들어요.')}
+`},
+{t:'운영: 기록, 버전, 데이터 정책',h:`
+${rows([['📝','로그 남기기','입력, 출력, 비용, 걸린 시간을 기록. 단, 개인정보는 가려서.'],['🏷️','프롬프트 버전 관리','어느 결과가 어느 버전 프롬프트에서 나왔는지 추적.'],['🔄','모델 교체 대비','AI 회사가 새 모델을 내면 시험지(eval)로 먼저 확인하고 바꾸기.'],['🔒','데이터 정책 확인','AI 회사가 보낸 데이터를 학습에 쓰는지 약관 확인. 개인정보처리방침에 AI 처리 사실 고지.'],['🛟','비상 대책','AI 서비스가 멈추면 수동 입력으로 넘어가게. 기능 전체가 멈추면 안 됩니다.']])}
+`}
+],quiz:[
+{q:'프롬프트를 고친 직후 가장 먼저 할 일은?',o:['바로 운영에 배포','시험지(eval)를 다시 돌려 성능 비교','모델을 큰 걸로 교체','사용자 공지'],a:1,e:'한 곳을 고치면 다른 곳이 조용히 깨질 수 있습니다. 시험지로 전후를 비교한 뒤 배포합니다.'},
+{q:'사용자가 AI 판독 결과를 직접 고친 기록의 가장 큰 가치는?',o:['쓸모없으니 삭제','공짜 정답 데이터가 된다','서버 부하만 늘린다','디자인 개선에만 쓴다'],a:1,e:'사람이 고친 결과는 정답표입니다. 시험지를 키우고 약점을 찾는 재료가 됩니다.'},
+{q:'견적서 판독에 20초가 걸립니다. 가장 좋은 UX는?',o:['로딩 아이콘만 20초 보여주기','업로드 후 다른 일을 하게 두고 완료 알림','판독 기능 삭제','답을 짧게 줄이기'],a:1,e:'기다리게 하지 않는 게 최고입니다. 비동기 처리 + 완료 알림이 이 기능에 가장 잘 맞아요.'}
+]},
+
+{id:'c8',emoji:'🧑‍💼',title:'AI로 일하는 PM',sub:'바이브 코딩, 스펙, 개발자와의 대화',min:35,lessons:[
+{t:'바이브 코딩의 현실',h:`
+<p>말로 설명하면 AI가 코드를 짜주는 방식을 흔히 <b>바이브 코딩</b>이라고 부릅니다. Claude Code, Cursor 같은 도구가 대표적이에요. 비개발자도 정말 많은 걸 만들 수 있지만, 구간마다 위험도가 다릅니다.</p>
+${tbl(['구간','예시','혼자 해도 되나'],[['🟢 초록','화면 프로토타입, 랜딩 페이지, 내부 관리 도구, 데이터 정리 스크립트','충분히 가능'],['🟡 노랑','DB 연결된 기본 기능(만들기/보기/고치기/지우기), 외부 API 연동','가능, 단 검토 필수'],['🔴 빨강','인증·권한 설정, 결제, 개인정보 처리, 대량 데이터 이전','전문가 검토 필수']])}
+${call('AI가 짠 코드도 "내가 책임지는 코드"입니다. 이해 안 되는 부분이 있으면 "이 부분을 비개발자에게 설명하듯 알려줘"라고 물어보세요. 설명을 못 알아듣겠다면 그 코드는 아직 출시하면 안 되는 코드입니다.')}
+`},
+{t:'AI에게 개발 시키는 6가지 습관',h:`
+${rows([['1','계획부터 시키기','"바로 코딩하지 말고 계획만 세워줘. 어떤 파일을 왜 바꾸는지." 계획을 보고 승인한 뒤 진행.'],['2','작게 쪼개기','"하객 관리 전체"가 아니라 "하객 추가 버튼 하나". 한 번에 한 기능.'],['3','프로젝트 설명서 두기','CLAUDE.md 같은 파일에 기술 스택, ERD, 규칙, 금지사항을 적어두면 매번 설명할 필요가 없습니다.'],['4','자주 저장하기','기능 하나 될 때마다 커밋. 망가지면 바로 전 지점으로 돌아갑니다.'],['5','직접 눌러보고 테스트 요청','"이 기능이 맞게 동작하는지 확인하는 테스트도 써줘." 그리고 직접 눌러보기.'],['6','막히면 새 대화로','같은 오류를 세 번 넘게 못 고치면 책상이 지저분해진 겁니다. 지금까지를 요약해 새 대화를 시작하세요.']])}
+${call('5장의 컨텍스트 윈도우를 떠올리면 6번이 왜 효과적인지 이해됩니다. 실패한 시도들이 책상에 쌓이면 AI가 그 흔적에 끌려갑니다.')}
+`},
+{t:'좋은 스펙(PRD) 쓰기',h:`
+<p>스펙은 사람 개발자에게도, AI에게도 가장 중요한 입력입니다. 아래 틀을 그대로 쓰셔도 됩니다.</p>
+<pre class="code">[기능] 하객 참석 응답
+
+■ 문제: 부부가 카톡으로 일일이 참석 여부를 물어봄
+■ 사용자: 청첩장 링크를 받은 하객 (로그인 없음)
+■ 사용자 스토리:
+  하객으로서, 링크에서 바로 참석 여부와 인원을
+  남기고 싶다. 그래야 따로 연락하지 않아도 된다.
+
+■ 수용 기준:
+  Given 유효한 하객 링크로 들어왔을 때
+  When  "참석, 2명"을 선택하고 보내면
+  Then  부부 화면의 참석 인원이 즉시 2 늘어난다
+
+■ 데이터: guests 표 (name, count, response)
+■ 예외: 같은 사람이 두 번 응답 / 링크 만료 /
+        인원에 0이나 50 입력
+■ 이번엔 안 함: 식사 메뉴 선택, 축의금 송금</pre>
+${rows([['✅','수용 기준 (Given-When-Then)','"언제, 무엇을 하면, 어떻게 되어야 한다". 완성의 정의가 됩니다.'],['⚠️','예외 상황','기획에서 가장 많이 빠지는 부분. AI도 여기서 가장 많이 틀립니다.'],['🚫','이번엔 안 함','범위를 지키는 울타리. 이게 없으면 AI도 사람도 일을 키웁니다.']])}
+${call('컨설팅 산출물을 쓰던 구조화 능력이 여기서 그대로 무기가 됩니다. 문제 정의 → 범위 → 성공 기준. 익숙한 흐름이죠.')}
+`},
+{t:'개발자와 대화하는 10가지 질문',h:`
+${ask('💬 회의에서 바로 쓰는 질문',[['① "이 결정, 나중에 바꾸려면 얼마나 드나요?"','한 방향 문인지 확인 (4장)'],['② "이 데이터는 어디 저장되고, 누가 볼 수 있나요?"','RLS와 권한 표 (2·3장)'],['③ "실패하면 사용자에게 뭐가 보이나요?"','오류 화면 (1장)'],['④ "사용자 한 명당 얼마가 드나요? 만 명이면요?"','단위 경제 (4·7장)'],['⑤ "외부 서비스가 멈추면 어떻게 되나요?"','비상 대책 (7장)'],['⑥ "비밀키는 어디에 있나요?"','환경변수 (3장)'],['⑦ "어떻게 테스트하나요? 시험지가 있나요?"','eval (7장)'],['⑧ "개인정보가 외부로 나가나요?"','데이터 정책 (3·7장)'],['⑨ "가장 불확실한 부분이 어디인가요?"','일정 리스크는 거기 있습니다'],['⑩ "AI 없이 규칙으로는 안 되나요?"','AI 자리 판단 (6장)']])}
+`},
+{t:'AI를 잘 쓰는 PM의 역량 지도',h:`
+${rows([['📚','이해: 어휘와 구조','이 과정에서 배운 것. 개발자와 AI의 말을 알아듣고, 같은 말로 지시합니다.'],['⚖️','판단: 어디에 무엇을','되돌리기 어려운 결정 골라내기, AI를 넣을 자리 고르기, 범위 자르기.'],['🔬','검증: 맞는지 확인','시험지 만들기, 사람 확인 설계, 비용 숫자로 말하기.']])}
+<h3>다음 단계: 손으로 해보기</h3>
+${rows([['1','Supabase 무료 프로젝트 만들기','weddings, guests, members 세 표를 만들고 RLS 규칙 하나를 직접 켜보세요. 1시간이면 됩니다.'],['2','Claude Code로 하객 응답 페이지 만들기','8장의 스펙 틀을 그대로 주고, 계획부터 시켜보세요.'],['3','견적서 10장으로 미니 eval','실제 견적서 10장을 AI에 넣고 정답표와 비교. 어디서 틀리는지가 Phase C 설계의 출발점입니다.']])}
+${call('세 가지 중 하나만 해도 이 과정에서 배운 내용의 절반이 "아는 것"에서 "해본 것"으로 바뀝니다.','🚀 오늘의 숙제')}
+`}
+],quiz:[
+{q:'Claude Code에 새 기능을 맡길 때 가장 먼저 할 일은?',o:['전체 앱을 한 번에 만들라고 한다','계획만 먼저 세우게 하고 검토한다','가장 큰 모델로 바꾼다','테스트를 생략한다'],a:1,e:'계획을 먼저 보고 승인하면 엉뚱한 방향으로 크게 짜는 일을 막을 수 있습니다.'},
+{q:'"Given 유효한 링크로 들어왔을 때 / When 참석을 누르면 / Then 인원이 늘어난다"는 무엇일까요?',o:['ERD','수용 기준','SQL','API 키'],a:1,e:'완성의 정의를 적는 수용 기준입니다. 사람에게도 AI에게도 "어디까지 하면 끝인가"를 알려줘요.'},
+{q:'AI가 짠 코드 중 비개발자가 혼자 판단하면 가장 위험한 부분은?',o:['버튼 색','인증과 권한 설정','안내 문구','아이콘'],a:1,e:'인증·권한·결제·개인정보는 빨간 구간입니다. 전문가 검토를 받으세요.'}
+]},
+
+{id:'c9',emoji:'💍',title:'종합: amafoyer에 적용',sub:'전체 지도, 단계별 로드맵, 자기 점검',min:20,lessons:[
+{t:'전체 지도, 다시 보기',h:`
+<p>처음에 낯설었던 그림을 다시 보세요. 이제 모든 상자가 무슨 일을 하는지 설명할 수 있을 겁니다.</p>
+${fig(SVG.arch,'')}
+${rows([['👰','부부가 로그인하면','카카오가 신원을 보증하고(인증), 입장 팔찌(토큰)를 받습니다.'],['📋','하객 명단을 열면','RLS 문지기가 members 표를 보고 "이 결혼식 멤버가 맞다"고 확인한 뒤 guests 행만 꺼내줍니다.'],['📷','견적서를 올리면','사진은 저장소로, 서버리스 함수가 비밀키로 AI를 불러 JSON으로 판독, 사용자가 "맞아요"를 누르면 quotes에 저장.'],['📊','평균 비교를 보면','SQL GROUP BY가 모든 커플의 확인된 견적을 항목별로 집계합니다.']])}
+`},
+{t:'단계별 기술 로드맵',h:`
+${tbl(['단계','핵심 기술 결정','AI 비중'],[['Phase A','ERD 확정, 카카오 로그인, RLS, 하객 링크','0%'],['Phase B','멤버 초대와 역할 권한, 알림톡, 사진 저장소','0~소량 (하객 명단 정리 정도)'],['Phase C','견적서 판독(멀티모달 + 구조화 출력 + 확인 UI), 시험지, 벤치마크 집계','핵심']])}
+${call('A·B 기간에 쌓이는 "확인된 견적 데이터"가 C의 연료입니다. 그래서 A의 데이터 구조, 특히 quotes 표에 원본·AI 결과·사용자 수정본을 모두 남기는 설계가 가장 중요한 한 방향 문이에요.','🔑 가장 중요한 한 가지')}
+${warn('순서를 뒤집어 AI부터 만들면 데이터 없는 AI가 됩니다. 아무리 좋은 모델도 비교할 데이터가 없으면 "전국 평균"을 말할 수 없어요.','⚠️ 순서를 지키세요')}
+`},
+{t:'자기 점검 체크리스트',h:`
+<p>설명할 수 있는 항목에 체크하세요. 체크가 안 되는 항목은 해당 장으로 돌아가 PM 포인트만 다시 읽어보면 됩니다.</p>
+${W('w_check')}
+`}
+],quiz:[
+{q:'amafoyer에서 가장 먼저, 가장 신중하게 정해야 할 것은?',o:['메인 화면 색상','데이터 구조(ERD)와 권한 규칙','AI 챗봇 말투','앱 아이콘'],a:1,e:'데이터 구조와 권한은 한 방향 문이고, Phase C의 AI까지 이 위에서 돌아갑니다.'},
+{q:'견적서 판독 결과를 저장할 때 함께 남겨야 할 것으로 가장 적절한 묶음은?',o:['AI 결과만','원본 파일 + AI 판독 결과 + 사용자 수정본','사용자 수정본만','아무것도 남기지 않음'],a:1,e:'원본·AI 결과·사람 수정본이 모두 있어야 성능 평가와 개선이 가능합니다.'},
+{q:'"전국 커플의 본식스냅 평균 가격" 기능에 직접 쓰이는 기술은?',o:['SQL 집계(GROUP BY)','temperature','파인튜닝','DNS'],a:0,e:'이건 AI가 아니라 SQL 집계입니다. AI는 그 재료(정리된 견적 데이터)를 만드는 데 쓰입니다.'}
+]},
+
+{id:'c10',emoji:'🧩',title:'심화: 에이전틱 시스템',sub:'하네스 해부, 컨텍스트 엔지니어링, 구현',min:55,lessons:[
+{t:'엔진과 자동차: 모델 레이어 vs 애플리케이션 레이어',h:`
+<p>하네스 없이 모델만 놓고 보면, 할 수 있는 일은 딱 하나입니다. <b>글을 받아서 글을 내놓는 것.</b> 파일을 열지도, 검색하지도, 저장하지도, 지난 대화를 기억하지도 못합니다.</p>
+<p>그 나머지 전부는 모델 바깥, 즉 앱의 코드가 해줍니다. 이 바깥 부분을 하네스, 스캐폴딩, 애플리케이션 레이어라고 부릅니다.</p>
+${fig(SVG.layers,'가운데는 빌려 쓰는 것, 바깥은 우리가 설계하는 것')}
+${ana('🚗','모델은 엔진, 하네스는 차체·핸들·브레이크·계기판입니다. 같은 Claude 엔진이 claude.ai, Claude Code, 엑셀 플러그인에서 전혀 다르게 행동하는 이유는 엔진이 아니라 차체가 다르기 때문이에요.')}
+${tbl(['용어','뜻','비유'],[['베어 모델 / 로 모델','하네스 없는 모델 그 자체','엔진만 덩그러니'],['단일 호출','지시+자료를 넣고 답을 한 번 받기','엔진 한 번 돌리기'],['스캐폴딩 / 하네스','모델 주변 장치 일체','차체, 공사장 비계, 말의 마구'],['오케스트레이션','여러 호출과 도구의 순서를 지휘','오케스트라 지휘자'],['에이전틱 시스템','모델이 판단에 참여하는 시스템 전체 (워크플로 + 에이전트)','자동차 전체']])}
+${call('모델은 누구나 같은 것을 API로 빌립니다. 그래서 AI 제품의 차별화는 대부분 하네스에서 나옵니다. amafoyer가 경쟁할 곳도 모델이 아니라 "무엇을 책상에 올리고, 어떻게 검증하고, 어떤 데이터를 쌓는가"입니다.')}
+`},
+{t:'단일 호출: 생각보다 많은 걸 한다',h:`
+<p>가장 단순한 형태는 <b>지시와 자료를 넣고 한 번 받는 것</b>입니다. 요즘 모델은 이것만으로도 견적서 판독, 요약, 분류, 초안 작성의 대부분을 해냅니다.</p>
+<pre class="code">1. 앱이 지시문 + 견적서 사진을 묶는다
+2. 모델에게 한 번 보낸다
+3. JSON 답을 받는다
+4. 앱이 형식을 검사하고 화면에 띄운다</pre>
+<p>단일 호출의 한계는 분명합니다.</p>
+${rows([['📚','모르는 건 모른다','회사 데이터, 최신 가격은 책상에 올려주지 않으면 없습니다.'],['✋','행동을 못 한다','DB 조회, 알림 발송 같은 일을 할 손발이 없습니다.'],['1️⃣','한 번에 끝내야 한다','중간 결과를 보고 방향을 바꾸지 못합니다.'],['🔁','스스로 고치지 못한다','틀려도 다시 볼 기회가 없습니다.']])}
+${call('모든 AI 기능은 단일 호출로 시작하세요. 하네스는 이 한계에 실제로 부딪혔을 때만 하나씩 더합니다. "하네스가 필요한가?"라는 질문의 답은 늘 쌓인 실패 사례가 줍니다.')}
+`},
+{t:'하네스 해부: 일곱 개의 부품',h:`
+<p>하네스는 막연한 덩어리가 아니라 부품의 조합입니다. 하나씩 뜯어보면 이렇습니다.</p>
+${rows([['📋','지시 조립','시스템 지시 + 템플릿 + 이번 데이터를 매번 조립. 예: "너는 판독 담당" + 표준 항목 목록 + 이 견적서.'],['🗂️','컨텍스트 관리','이번 호출에 무엇을 책상에 올릴지 고르기. 다음 레슨의 주제입니다.'],['🛠️','도구','모델에게 쥐여주는 기능 목록. 예: 하객 조회, 견적 검색, 알림 발송.'],['💾','기억','단기는 대화 기록, 장기는 DB나 파일에 적어뒀다 다시 꺼내기. 모델 안에 저장되는 게 아닙니다.'],['✅','검증과 재시도','JSON 형식, 금액 범위 검사. 틀리면 "이 칸이 빠졌어"라는 오류와 함께 다시 요청(최대 2번), 그래도 실패면 사람에게.'],['🚦','흐름 제어','순서, 분기, 반복, 그리고 종료 조건. "최대 10번", "비용 500원 넘으면 중단" 같은 한도.'],['🙋','사람 승인과 가드레일','돈을 쓰거나, 지우거나, 밖으로 보내는 행동 앞에서 멈추고 확인받기.']])}
+${call('일곱 개 중 기억, 검증, 흐름 제어, 승인은 모델이 하는 일이 아니라 코드가 하는 일입니다. 모델에게 "신중하게 해"라고 부탁하는 것과 코드로 막는 것은 전혀 다른 수준의 안전장치예요.')}
+`},
+{t:'컨텍스트 엔지니어링: 책상 정리의 기술',h:`
+<p>프롬프트 엔지니어링이 <b>지시문을 잘 쓰는 법</b>이라면, 컨텍스트 엔지니어링은 <b>매 순간 책상에 무엇을 올릴지 설계하는 법</b>입니다.</p>
+<p>에이전트는 한 작업에 모델을 수십 번 부르고, 부를 때마다 책상이 바뀝니다. 그래서 지시문 한 줄보다 책상 관리가 결과를 훨씬 크게 좌우합니다.</p>
+${warn('책상이 넓다고 많이 올릴수록 좋은 게 아닙니다. 내용이 길어질수록 모델이 중간에 있는 정보를 놓치는 경향이 있어요. 이걸 컨텍스트 부패(context rot)라고 부르기도 합니다.','⚠️ 많이 올리면 오히려 흐려진다')}
+<h3>책상을 관리하는 네 가지 전략</h3>
+${rows([['🎯','고르기 (Select)','필요한 자료만 검색해서 올리기. 견적서 300장 대신 관련 3장. RAG가 여기 해당합니다.'],['📝','적어두기 (Write)','책상 밖 메모장에 기록하고 필요할 때 다시 꺼내기. Claude Code의 할 일 목록, CLAUDE.md가 이 방식.'],['🗜️','줄이기 (Compress)','지난 대화를 요약본으로 바꿔치기. 긴 채팅이 자동 요약되는 게 이것.'],['🚪','나누기 (Isolate)','하위 작업을 다른 책상(서브에이전트)에 맡기고 결론만 돌려받기.']])}
+${ana('📁','파트너에게 보고할 때 300쪽 데이터룸을 통째로 넘기지 않죠. 1쪽 요약에 근거 페이지 번호를 달아 드립니다. 컨텍스트 엔지니어링은 모델에게 그 보고를 매번 해주는 일입니다.')}
+`},
+{t:'워크플로 다섯 가지 패턴',h:`
+<p>순서를 사람이 정하는 워크플로에는 반복해서 쓰이는 패턴이 다섯 가지 있습니다. Anthropic이 정리한 분류로, 업계에서 널리 쓰입니다.</p>
+${W('w_pattern')}
+${call('대부분의 제품 기능은 이 다섯의 조합으로 충분합니다. 에이전트는 이걸로 안 될 때 꺼내는 카드예요. 개발자가 에이전트를 제안하면 "이 중 어떤 패턴으로는 안 되나요?"라고 물어보세요.')}
+`},
+{t:'에이전트는 어떻게 구현되나',h:`
+<p>에이전트라고 하면 거창해 보이지만, 핵심은 <b>반복문 하나</b>입니다.</p>
+<pre class="code">대화 = [사용자의 목표]
+
+최대 20번 반복:
+    답 = 모델에게 보내기(지시 + 대화 + 도구 목록)
+
+    만약 답이 "최종 답변"이면:
+        끝
+
+    만약 답이 "도구 사용 요청"이면:
+        위험한 도구라면 → 사람 승인 받기
+        결과 = 앱이 실제로 도구 실행
+        대화에 (요청, 결과) 덧붙이기</pre>
+${rows([['📜','모델은 요청만 한다','모델은 "get_guests를 이 값으로 실행해줘"라는 글을 쓸 뿐, 직접 실행하지 않습니다. 실행은 앱의 코드가 합니다.'],['📈','책상이 계속 커진다','도구 결과를 대화에 덧붙여 다시 보내니, 반복할수록 토큰이 늘어납니다. 비용과 컨텍스트 부패의 원인.'],['🛑','종료 조건은 세 가지','모델이 최종 답을 내거나, 반복 횟수 한도에 닿거나, 비용·시간 한도에 닿거나.']])}
+<h3>도구는 이렇게 정의합니다</h3>
+<pre class="code">{
+  "name": "get_guests",
+  "description": "결혼식의 하객 목록을 가져온다.
+     응답 상태(참석/불참/미정)로 거를 수 있다.",
+  "input_schema": {
+    "wedding_id": "문자열, 필수",
+    "response": "참석 | 불참 | 미정 중 하나, 선택"
+  }
+}</pre>
+${call('도구 설명문(description)이 곧 프롬프트입니다. 모델은 이 설명만 보고 언제 이 도구를 쓸지 판단해요. 신입에게 사내 시스템 사용법을 알려주듯 구체적으로 쓰세요.')}
+<p>아래에서 에이전트가 한 단계씩 움직이는 모습을 따라가 보세요. 책상 위 토큰이 어떻게 불어나는지도 함께 보세요.</p>
+${W('w_loop')}
+`},
+{t:'서브에이전트와 멀티 에이전트',h:`
+<p>일이 크고 넓으면 메인 에이전트가 하위 작업을 <b>서브에이전트</b>에게 나눠 맡깁니다. 앞에서 본 "나누기(Isolate)" 전략의 구현이에요.</p>
+${fig(SVG.sub,'')}
+${rows([['👍','장점: 깨끗한 책상','서브에이전트는 자기 일과 관련된 것만 보고, 메인은 요약만 받으니 책상이 지저분해지지 않습니다.'],['👍','장점: 동시에 진행','홀, 스냅, 드레스 조사를 병렬로 돌려 빨라집니다.'],['👎','단점: 비용이 몇 배','책상이 여러 개면 토큰도 여러 배입니다.'],['👎','단점: 조율이 어렵다','서로의 작업을 모르니 겹치거나 앞뒤가 안 맞을 수 있어요. 지시를 아주 명확하게 나눠야 합니다.']])}
+${call('멀티 에이전트는 "넓게 퍼져 있고, 서로 독립적인 조사"에서 빛납니다. 순서가 중요하거나 서로 긴밀하게 얽힌 일(예: 코드 한 파일 수정)에는 오히려 손해일 때가 많아요.')}
+`},
+{t:'만드는 도구들: 어디까지 빌릴까',h:`
+${tbl(['방식','예시','장점','주의'],[['① API 직접 호출','Anthropic SDK + 반복문','단순하고 투명함. 무슨 일이 일어나는지 다 보임','직접 짜야 함 (AI 코딩 도구가 짜줌)'],['② 오케스트레이션 프레임워크','LangGraph, LlamaIndex 등','패턴 기성품, 빠른 조립','포장이 두꺼워 오류 추적이 어렵고, 모델이 바뀔 때 발목을 잡기도 함'],['③ 에이전트 SDK','Claude Agent SDK, OpenAI Agents SDK','검증된 에이전트 하네스(도구 실행, 컨텍스트 관리)를 통째로 빌림','그 회사의 방식에 묶임'],['④ 노코드 자동화','n8n, Make, Zapier','클릭으로 연결','복잡한 판단, 대규모 처리에는 한계']])}
+<p>도구를 외부 서비스와 연결하는 표준이 <b>MCP</b>입니다. 어떤 방식으로 만들든 MCP 규격에 맞춰두면 다른 AI나 앱에 그대로 꽂을 수 있어요.</p>
+${call('amafoyer의 출발점은 ①입니다. Supabase 서버리스 함수 안에서 API를 직접 부르세요. 견적서 판독 정도는 코드 수십 줄입니다. 프레임워크는 같은 고통이 여러 번 반복될 때 그때 들이면 됩니다.')}
+`},
+{t:'하네스는 얇아진다: 지울 것과 남길 것',h:`
+<p>모델이 좋아질수록 <b>모델 대신 생각해주던 장치</b>는 짐이 됩니다. 반면 <b>사업의 규칙을 지키는 장치</b>는 모델이 아무리 좋아져도 남아야 합니다.</p>
+${tbl(['지울 후보 (모델의 약점을 메우던 것)','남길 것 (사업의 규칙을 지키는 것)'],[['작업을 잘게 쪼갠 고정 단계','권한과 사람 승인'],['장황한 단계별 사고 지시','형식·범위 검증'],['모델 판단을 대신하는 하드코딩 규칙','기록과 비용·횟수 한도'],['무거운 프레임워크 포장','평가(eval)와 데이터 접근 제어(RLS)']])}
+${ana('🌱','신입이 성장하면 업무 체크리스트는 줄여줍니다. 하지만 결재 라인과 감사 절차는 시니어가 되어도 그대로죠. 하네스도 같습니다.')}
+${call('새 모델이 나올 때마다 하네스 부품 하나하나에 물어보세요. "이건 모델의 약점을 메우려던 것인가, 사업의 규칙을 지키려던 것인가?" 앞쪽이면 지워보고 eval로 성능이 유지되는지 확인합니다.')}
+`},
+{t:'amafoyer 견적서 판독의 진화',h:`
+<p>지금까지 배운 것을 하나의 기능에 적용하면 이렇게 단계적으로 자랍니다.</p>
+${tbl(['버전','구조','하네스 부품'],[['v1','단일 호출: 사진 + 지시 → JSON','스키마 검증, 사람 확인 화면'],['v2','워크플로: 파일 종류별 라우팅 + 평가자가 금액 이상치 점검','라우팅, 재시도, 검사 관문'],['v3 (선택)','에이전트: "이 견적 비싼 편인가요?"에 스스로 DB 조회·비교 후 설명','도구(견적 검색, 통계 조회), 종료 조건, 기록']])}
+${call('다음 버전으로 넘어가는 근거는 언제나 이전 버전의 실패 데이터입니다. "v1에서 PDF 판독 실패율이 18%"라는 숫자가 있어야 v2의 라우팅이 정당화돼요. 그 숫자를 만드는 게 7장의 시험지입니다.','🔑 가장 중요한 한 가지')}
+`}
+],quiz:[
+{q:'같은 Claude 모델이 claude.ai와 Claude Code에서 다르게 행동하는 주된 이유는?',o:['모델 크기가 달라서','하네스(애플리케이션 레이어)가 달라서','인터넷 속도가 달라서','사용자 나이가 달라서'],a:1,e:'엔진(모델)은 같고 차체(하네스)가 다릅니다. 무엇을 책상에 올리는지, 어떤 도구를 쥐여주는지가 달라요.'},
+{q:'에이전트에서 도구를 실제로 실행하는 주체는?',o:['모델','앱의 코드','사용자','도구 설명문'],a:1,e:'모델은 실행 요청을 글로 쓸 뿐이고, 실제 실행은 앱의 코드가 합니다. 그래서 위험한 도구 앞에서 코드가 멈추고 승인을 받을 수 있어요.'},
+{q:'긴 작업 중 지난 대화를 요약본으로 바꿔치기하는 것은 어떤 전략일까요?',o:['고르기','적어두기','줄이기','나누기'],a:2,e:'줄이기(Compress)입니다. 책상 공간을 확보하고 핵심만 남깁니다.'},
+{q:'견적서를 사진, PDF, 엑셀별로 다른 처리로 보내는 패턴은?',o:['체이닝','라우팅','평가자-개선자','지휘자-작업자'],a:1,e:'입력을 먼저 분류해 맞는 길로 보내는 라우팅입니다.'},
+{q:'모델이 아무리 좋아져도 남겨야 하는 하네스 부품은?',o:['작업을 잘게 쪼갠 고정 단계','장황한 단계별 사고 지시','사람 승인과 형식 검증','무거운 프레임워크'],a:2,e:'사업의 규칙을 지키는 장치는 남깁니다. 모델의 약점을 메우던 장치만 지워봅니다.'},
+{q:'amafoyer 견적서 판독의 첫 구현으로 가장 적절한 것은?',o:['멀티 에이전트','서버리스 함수에서 API 단일 호출','프레임워크 도입부터','파인튜닝'],a:1,e:'가장 단순한 것부터 시작하고, 실패 데이터가 쌓이면 그 부분만 보강합니다.'}
+]}
+];
+
+const GLOSS=[
+['API','정해진 양식으로 요청하면 정해진 결과를 주는 약속. 주방이 받는 주문서 양식.',1],
+['HTTP','브라우저와 서버가 주고받는 요청·응답의 표준 형식.',1],
+['GET / POST / PATCH / DELETE','조회 / 생성 / 수정 / 삭제를 뜻하는 요청 동사.',1],
+['상태 코드','서버의 대답 번호. 2xx 성공, 4xx 요청 쪽 문제, 5xx 서버 쪽 문제.',1],
+['JSON','이름표와 값을 짝지어 적는 데이터 형식. { "name": "이지민" }',1],
+['프론트엔드','사용자가 보고 만지는 화면 부분.',1],
+['백엔드','저장, 권한, 계산, 외부 연동을 하는 보이지 않는 부분.',1],
+['React / Next.js','화면을 블록처럼 조립하는 도구와 그 위의 앱 설계 틀.',1],
+['테이블','DB의 표. 엑셀 시트 하나.',2],
+['기본키 (PK)','각 행을 구분하는 고유 번호. 행의 주민번호.',2],
+['외래키 (FK)','다른 표의 행을 가리키는 칸. 표끼리 잇는 끈.',2],
+['1:N, N:M','관계의 모양. N:M은 중간 연결표가 필요.',2],
+['SQL','관계형 DB에 질문하는 표준 언어.',2],
+['JOIN','두 표를 끈(키)으로 이어 함께 보기. VLOOKUP과 비슷.',2],
+['GROUP BY','묶어서 합계·평균 내기. 피벗 테이블과 비슷.',2],
+['NoSQL','표 대신 문서(JSON)를 쌓는 DB. 예: Firestore.',2],
+['Postgres','가장 널리 쓰이는 오픈소스 관계형 DB. Supabase의 바탕.',2],
+['정규화','한 정보는 한 곳에만 두는 설계 원칙.',2],
+['Soft delete','진짜로 지우지 않고 삭제 시각만 표시하는 방식.',2],
+['ERD','테이블과 관계를 그린 설계도.',2],
+['인증 (Authentication)','너 누구야? 로그인으로 신원 확인.',3],
+['인가 (Authorization)','넌 뭘 할 수 있어? 권한 확인.',3],
+['OAuth','카카오·구글 등이 신원을 대신 보증해주는 로그인 표준.',3],
+['토큰','로그인 후 받는 입장 팔찌. 요청마다 보여줌.',3],
+['RLS','행 단위 보안. "이 사람은 이 행만" 규칙을 DB에 박는 기능.',3],
+['API 키','외부 서비스 이용 자격. 법인카드처럼 다뤄야 함.',3],
+['환경변수 (.env)','비밀키를 코드 밖에 두는 금고.',3],
+['아키텍처','부품 선택과 연결 방식에 대한, 되돌리기 비싼 결정의 묶음.',4],
+['Lock-in','특정 플랫폼에 묶여 나가기 어려운 상태.',4],
+['BaaS','인증·DB·저장소를 묶어 빌려주는 서비스. 예: Supabase, Firebase.',4],
+['CDN','전국 곳곳에 사본을 두고 가까운 곳에서 배달하는 망.',4],
+['서버리스 함수','필요할 때만 실행되는 서버 코드. 비밀 작업 담당.',4],
+['Git / 커밋 / 브랜치','버전 관리 도구 / 저장 시점 / 사본 작업 공간.',4],
+['스테이징','운영과 똑같은 리허설 환경.',4],
+['기술부채','빨리 가려고 대충 만든 코드. 이자가 붙는 대출.',4],
+['LLM','대규모 언어 모델. 다음 말을 예측하도록 훈련된 AI.',5],
+['토큰 (AI)','AI가 글을 자르는 단위이자 요금 단위.',5],
+['Temperature','답변의 모험 정도. 낮으면 일관, 높으면 다양.',5],
+['컨텍스트 윈도우','AI가 한 번에 볼 수 있는 분량. AI의 책상.',5],
+['환각','AI가 그럴듯하게 지어낸 오답.',5],
+['멀티모달','글뿐 아니라 사진·PDF 등도 읽는 능력.',5],
+['시스템 프롬프트','매 요청에 함께 들어가는 AI의 업무 매뉴얼.',5],
+['프롬프트','AI에게 주는 지시문. 업무 지시서.',6],
+['구조화 출력','정해진 양식(JSON 스키마)으로만 답하게 하는 방식.',6],
+['RAG','관련 자료를 검색해 질문과 함께 넣어주는 방식. 오픈북 시험.',6],
+['임베딩','문장을 의미 좌표로 바꾸는 기술. 의미 검색의 바탕.',6],
+['벡터 DB / pgvector','의미 좌표로 검색하는 저장소 / Postgres의 확장 기능.',6],
+['도구 사용 (Tool use)','AI가 판단하고 앱이 실행하는, AI의 손발.',6],
+['에이전트','목표 달성까지 도구 사용을 스스로 반복하는 AI.',6],
+['MCP','AI와 외부 서비스를 잇는 표준 플러그.',6],
+['하네스','모델 주변의 보조 장치 일체(지시 조립, 도구, 검증, 재시도).',6],
+['파인튜닝','특정 데이터로 모델을 추가 학습시키는 것. 마지막 카드.',6],
+['Eval','AI 기능의 시험지. 정답표와 비교해 성능 측정.',7],
+['골든셋','eval에 쓰는, 정답이 확정된 표본 묶음.',7],
+['Human-in-the-loop','AI 결과를 사람이 확인하고 확정하는 설계.',7],
+['스트리밍','답변을 완성 전부터 흘려 보여주는 방식.',7],
+['단위 경제','사용자 한 명당 수익과 원가.',4],
+['바이브 코딩','말로 설명해 AI가 코드를 짜게 하는 개발 방식.',8],
+['PRD','제품 요구사항 문서. 기능 스펙.',8],
+['수용 기준','Given-When-Then으로 쓰는 완성의 정의.',8],
+['CLAUDE.md','Claude Code가 매번 읽는 프로젝트 설명서 파일.',8],
+['베어 모델 / 로 모델','하네스 없이 모델 그 자체. 글을 받아 글을 낼 뿐.',10],
+['단일 호출','지시와 자료를 넣고 답을 한 번 받는 가장 단순한 사용법.',10],
+['스캐폴딩','모델 주변에 붙이는 장치 일체. 하네스와 같은 뜻.',10],
+['애플리케이션 레이어','모델 바깥에서 앱의 코드가 담당하는 부분 전체.',10],
+['오케스트레이션','여러 모델 호출과 도구의 순서를 지휘하는 일.',10],
+['에이전틱 시스템','모델이 판단에 참여하는 시스템 전체. 워크플로와 에이전트를 포함.',10],
+['워크플로','사람이 순서를 정해두고 모델은 칸을 채우는 방식.',10],
+['컨텍스트 엔지니어링','매 호출마다 책상(컨텍스트)에 무엇을 올릴지 설계하는 기술.',10],
+['컨텍스트 부패 (context rot)','내용이 길어질수록 모델이 정보를 놓치는 현상.',10],
+['체이닝','일을 순서대로 나눠 앞 결과를 다음 호출에 넘기는 패턴.',10],
+['라우팅','입력을 분류해 맞는 처리로 보내는 패턴.',10],
+['병렬화','독립된 일을 동시에 시키고 합치는 패턴. 투표 방식 포함.',10],
+['지휘자-작업자','지휘자 모델이 일을 나눠 작업자에게 맡기는 패턴.',10],
+['평가자-개선자','만드는 모델과 채점하는 모델이 통과까지 반복하는 패턴.',10],
+['서브에이전트','메인 에이전트가 하위 작업을 맡기는, 별도 책상의 에이전트.',10],
+['종료 조건','에이전트 반복을 멈추는 기준. 최종 답, 횟수 한도, 비용 한도.',10],
+['에이전트 SDK','검증된 에이전트 하네스를 통째로 빌려 쓰는 개발 도구.',10]
+];
+
+const CHECKS=['식당 비유로 브라우저, 서버, DB의 역할을 설명할 수 있다','403과 401, 4xx와 5xx의 차이를 말할 수 있다','외래키가 왜 데이터 격리의 출발점인지 설명할 수 있다','N:M 관계에 연결표가 필요한 이유를 말할 수 있다','SQL 한 줄을 보고 무엇을 묻는지 읽을 수 있다','인증과 인가를 예시로 구분할 수 있다','RLS가 왜 이중 잠금인지 설명할 수 있다','AI API 키를 브라우저에 두면 안 되는 이유를 말할 수 있다','amafoyer의 한 방향 문 세 가지를 꼽을 수 있다','AI가 대화를 기억하는 원리와 비용의 관계를 설명할 수 있다','어떤 기능에 AI가 필요한지 세 질문으로 판단할 수 있다','RAG와 파인튜닝 중 무엇을 쓸지 고를 수 있다','견적서 판독 기능의 eval을 어떻게 만들지 설명할 수 있다','Given-When-Then으로 수용 기준을 쓸 수 있다','모델 레이어와 애플리케이션 레이어(하네스)를 구분해 설명할 수 있다','에이전트 반복문이 어떻게 돌고 언제 멈추는지 설명할 수 있다','워크플로 다섯 패턴 중 하나를 골라 amafoyer 기능에 적용할 수 있다','컨텍스트 엔지니어링의 네 가지 전략을 말할 수 있다'];
+
+/* ---------- state ---------- */
+const KEY='aipm-academy-v1';
+let S={done:{},scores:{},check:{}};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r)||{})}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let V={view:'home',ch:0,idx:0,ans:null,checked:false,score:0,gq:''};
+
+function pages(ci){const c=CH[ci];return [...c.lessons.map(l=>({type:'l',...l})),...c.quiz.map((q,i)=>({type:'q',n:i,...q})),{type:'done'}]}
+const totalMin=CH.reduce((a,c)=>a+c.min,0);
+
+/* ---------- render ---------- */
+const app=document.getElementById('app'),bottom=document.getElementById('bottom');
+function render(){
+  if(V.view==='home')renderHome();
+  else if(V.view==='gloss')renderGloss();
+  else renderLesson();
+}
+function tabbar(){return `<nav class="tabbar"><div class="in"><button class="${V.view==='home'?'on':''}" data-act="tab-home"><span class="e">📚</span>학습</button><button class="${V.view==='gloss'?'on':''}" data-act="tab-gloss"><span class="e">📖</span>용어집</button></div></nav>`}
+function renderHome(){
+  const n=CH.filter(c=>S.done[c.id]).length;
+  const pct=Math.round(n/CH.length*100);
+  const left=CH.filter(c=>!S.done[c.id]).reduce((a,c)=>a+c.min,0);
+  const nx=CH.findIndex(c=>!S.done[c.id]);
+  app.innerHTML=`
+  <div class="topbar"><div class="ttl">🌱 PM키우기</div></div>
+  <div class="hero"><h1>백엔드와 AI를<br>PM의 눈으로 정리해볼게요</h1><p>비개발자 컨설턴트를 위한 ${CH.length}개 장, 약 ${Math.round(totalMin/60*10)/10}시간 과정</p></div>
+  <div class="card">
+    <div class="prog-top"><div class="big">${pct}%<small>${n}/${CH.length}장</small></div><div class="lbl">${left?`남은 시간 약 ${left}분`:'모두 마쳤어요 🎉'}</div></div>
+    <div class="bar"><i style="width:${pct}%"></i></div>
+    ${nx>=0?`<button class="resume" data-act="open" data-ch="${nx}"><span class="em">${CH[nx].emoji}</span><span style="flex:1"><b>${nx===0?'시작하기':'이어서 학습하기'}</b><span>${nx}장 · ${CH[nx].title}</span></span><span style="font-size:20px;color:var(--blue)">›</span></button>`:''}
+  </div>
+  <div class="sec-h">전체 커리큘럼</div>
+  <div class="chlist">${CH.map((c,i)=>{const d=S.done[c.id];const sc=S.scores[c.id];return `<button class="chrow" data-act="open" data-ch="${i}"><div class="ic">${c.emoji}</div><div class="tx"><b>${i}장. ${c.title}</b><span>${c.sub} · ${c.min}분</span></div><div class="st ${d?'ok':(i===nx?'go':'')}">${d?(sc?`✓ ${sc}`:'✓ 완료'):(i===nx?'다음':'')}</div></button>`}).join('')}</div>
+  <div style="text-align:center;padding:8px 0 20px"><button class="smallbtn" data-act="reset" style="background:none;color:var(--sub2);font-weight:600">진도 초기화</button></div>`;
+  bottom.innerHTML=tabbar();
+}
+function renderGloss(){
+  const q=V.gq.trim().toLowerCase();
+  const list=GLOSS.filter(g=>!q||g[0].toLowerCase().includes(q)||g[1].toLowerCase().includes(q));
+  app.innerHTML=`<div class="topbar"><div class="ttl">용어집</div></div>
+  <div class="hero" style="padding-bottom:12px"><h1 style="font-size:22px">모르는 단어가 나오면<br>여기서 찾아보세요</h1></div>
+  <div class="search"><span>🔍</span><input id="gq" type="search" placeholder="예: RLS, 토큰, 외래키" value="${esc(V.gq)}" aria-label="용어 검색"></div>
+  <div id="glist">${glistHTML(list)}</div>`;
+  bottom.innerHTML=tabbar();
+  const inp=document.getElementById('gq');
+  inp.addEventListener('input',e=>{V.gq=e.target.value;const q=V.gq.trim().toLowerCase();document.getElementById('glist').innerHTML=glistHTML(GLOSS.filter(g=>!q||g[0].toLowerCase().includes(q)||g[1].toLowerCase().includes(q)))});
+}
+function glistHTML(list){return list.length?`<div class="gl">${list.map(g=>`<div class="g"><b>${g[0]}</b><em>${g[2]}장</em><p>${g[1]}</p></div>`).join('')}</div>`:`<div class="empty">찾는 용어가 없어요. 다른 단어로 검색해보세요.</div>`}
+
+function renderLesson(){
+  const c=CH[V.ch],P=pages(V.ch),p=P[V.idx];
+  const segs=P.map((_,i)=>`<i class="${i<=V.idx?'on':''}"></i>`).join('');
+  let body='',cta='';
+  if(p.type==='l'){
+    body=`<div class="lesson"><div class="chip-ch">${c.emoji} ${V.ch}장 · ${c.title}</div><h2>${p.t}</h2>${p.h}</div>`;
+    cta=`<button class="btn sec" data-act="prev">이전</button><button class="btn" data-act="next">${P[V.idx+1].type==='q'?'퀴즈 풀기':'다음'}</button>`;
+  }else if(p.type==='q'){
+    const tot=c.quiz.length;
+    body=`<div class="lesson"><div class="chip-ch">✏️ 퀴즈 ${p.n+1} / ${tot}</div><h2>${p.q}</h2><div class="qopts">${p.o.map((o,i)=>{let cl='qopt';if(V.checked){if(i===p.a)cl+=' right';else if(i===V.ans)cl+=' wrong'}else if(i===V.ans)cl+=' sel';return `<button class="${cl}" data-act="pick" data-i="${i}" ${V.checked?'disabled':''}>${o}</button>`}).join('')}</div>${V.checked?`<div class="qexp ${V.ans===p.a?'ok':'no'}"><b>${V.ans===p.a?'정답이에요 🎉':'아쉬워요, 정답은 "'+p.o[p.a]+'"'}</b>${p.e}</div>`:''}</div>`;
+    cta=V.checked?`<button class="btn" data-act="next">${P[V.idx+1].type==='done'?'결과 보기':'다음 문제'}</button>`:`<button class="btn" data-act="check" ${V.ans===null?'disabled':''}>정답 확인</button>`;
+  }else{
+    const tot=c.quiz.length;const nxt=V.ch+1<CH.length;
+    body=`<div class="done"><div class="em">${c.emoji}</div><h2>${V.ch}장을 마쳤어요</h2><p>${c.title}</p>${tot?`<div class="score">퀴즈 ${S.scores[c.id]||''}</div>`:''}${nxt?`<p style="margin-top:28px">다음은 <b style="color:var(--text)">${V.ch+1}장 · ${CH[V.ch+1].title}</b><br>약 ${CH[V.ch+1].min}분</p>`:`<p style="margin-top:28px">전체 과정을 마쳤어요. 8장의 숙제 하나만 해보세요!</p>`}</div>`;
+    cta=nxt?`<button class="btn sec" data-act="home">목록</button><button class="btn" data-act="open" data-ch="${V.ch+1}">다음 장 시작</button>`:`<button class="btn" data-act="home">처음 화면으로</button>`;
+  }
+  app.innerHTML=`<div class="topbar"><button class="iconbtn" data-act="home" aria-label="목록으로">✕</button><div class="segs">${segs}</div></div>${body}`;
+  bottom.innerHTML=`<div class="cta"><div class="in">${cta}</div></div>`;
+  if(p.type==='l')document.querySelectorAll('.wg').forEach(el=>WID[el.id]&&WID[el.id](el));
+}
+
+function go(ch,idx){V.view='lesson';V.ch=ch;V.idx=idx;V.ans=null;V.checked=false;render();window.scrollTo(0,0)}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;
+  const a=b.dataset.act;
+  if(a==='tab-home'){V.view='home';render();window.scrollTo(0,0)}
+  else if(a==='tab-gloss'){V.view='gloss';render();window.scrollTo(0,0)}
+  else if(a==='home'){V.view='home';render();window.scrollTo(0,0)}
+  else if(a==='open'){V.score=0;go(+b.dataset.ch,0)}
+  else if(a==='prev'){if(V.idx>0)go(V.ch,V.idx-1);else{V.view='home';render()}}
+  else if(a==='next'){
+    const P=pages(V.ch);const n=V.idx+1;
+    if(P[n].type==='done'){const c=CH[V.ch];S.done[c.id]=true;if(c.quiz.length)S.scores[c.id]=`${V.score}/${c.quiz.length}`;save()}
+    if(P[n].type==='q'&&P[V.idx].type!=='q')V.score=0;
+    go(V.ch,n);
+  }
+  else if(a==='pick'){if(!V.checked){V.ans=+b.dataset.i;render()}}
+  else if(a==='check'){const p=pages(V.ch)[V.idx];V.checked=true;if(V.ans===p.a)V.score++;render()}
+  else if(a==='reset'){if(confirm('모든 진도와 체크를 지울까요?')){S={done:{},scores:{},check:{}};save();render()}}
+});
+
+/* ---------- widgets ---------- */
+const WID={
+w_api(el){
+  const sc=[
+  {l:'하객 목록 보기',req:'GET /weddings/W-001/guests\n입장 팔찌: 재웅의 토큰',c:200,res:'[\n  { "name": "이지민", "count": 2, "response": "참석" },\n  { "name": "큰이모", "count": 3, "response": "참석" }\n]',n:'조회는 GET. 성공하면 200과 함께 데이터가 옵니다.'},
+  {l:'참석 응답 보내기',req:'POST /invites/9fk2a/rsvp\n{ "name": "김민수", "count": 1, "response": "참석" }',c:201,res:'{ "id": 104, "saved": true }',n:'새로 만드는 건 POST. 201은 "새로 만들었어요"라는 뜻입니다.'},
+  {l:'남의 결혼식 보기',req:'GET /weddings/W-002/guests\n입장 팔찌: 재웅의 토큰',c:403,res:'{ "error": "이 결혼식의 멤버가 아닙니다" }',n:'누군지는 알지만 권한이 없으면 403.'},
+  {l:'로그인 없이 보기',req:'GET /weddings/W-001/guests\n입장 팔찌: 없음',c:401,res:'{ "error": "로그인이 필요합니다" }',n:'누군지 모르면 401.'},
+  {l:'숫자 칸에 글자',req:'PATCH /budget/77\n{ "amount": "백칠십만" }',c:400,res:'{ "error": "amount는 숫자여야 합니다" }',n:'주문서 자체가 잘못되면 400. 2장의 "칸마다 타입 강제"가 여기서 작동합니다.'},
+  {l:'주방에 불',req:'GET /weddings/W-001/budget\n입장 팔찌: 재웅의 토큰',c:500,res:'{ "error": "Internal Server Error" }',n:'요청은 멀쩡한데 서버가 처리하다 실패하면 500. 이건 개발팀이 고쳐야 합니다.'}];
+  let k=0;
+  const draw=()=>{const s=sc[k];const cls=s.c<300?'st2':s.c<500?'st4':'st5';
+  el.innerHTML=`<div class="wh">🧪 직접 해보기: 주문서 보내기</div><div class="pillbtns">${sc.map((x,i)=>`<button class="${i===k?'on':''}" data-k="${i}">${x.l}</button>`).join('')}</div><div class="lab">📤 보낸 요청</div><pre class="code">${esc(s.req)}</pre><div class="lab">📥 받은 응답 <span class="status ${cls}">${s.c}</span></div><pre class="code">${esc(s.res)}</pre><div class="note">${s.n}</div>`;
+  el.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{k=+b.dataset.k;draw()})};
+  draw();
+},
+w_fk(el){
+  const rows=[[1,'W-001','이지민',2,'참석'],[2,'W-001','큰이모',3,'참석'],[3,'W-002','박서준',1,'미정'],[4,'W-001','김민수',1,'불참'],[5,'W-003','최유나',2,'참석'],[6,'W-002','정하늘',2,'참석']];
+  let f='W-001';
+  const draw=()=>{const vis=rows.filter(r=>f==='전체'||r[1]===f);
+  el.innerHTML=`<div class="wh">🧪 직접 해보기: 외래키로 골라내기</div><div class="seg">${['W-001','W-002','전체'].map(x=>`<button class="${x===f?'on':''}" data-f="${x}">${x}</button>`).join('')}</div>
+  <pre class="code">SELECT * FROM guests${f==='전체'?'':`\nWHERE wedding_id = '${f}'`};</pre>
+  <div class="tblw" style="margin:8px 0;box-shadow:none;border:1px solid var(--line)"><table class="mini"><thead><tr><th>id (PK)</th><th>wedding_id (FK)</th><th>이름</th><th>인원</th><th>응답</th></tr></thead><tbody>${rows.map(r=>`<tr class="${vis.includes(r)?'':'dim'}">${r.map((c,i)=>`<td${i===1?' style="color:var(--blue);font-weight:700"':''}>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+  <div class="note">${f==='전체'?'⚠️ 조건 없이 가져오면 남의 결혼식 하객까지 전부 나옵니다.':`✅ ${vis.length}명만 골라졌어요. 흐린 줄은 다른 결혼식 소속입니다.`}</div>`;
+  el.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{f=b.dataset.f;draw()})};
+  draw();
+},
+w_rls(el){
+  const rows=[['W-001','이지민','참석','50,000'],['W-001','큰이모','참석','300,000'],['W-002','박서준','미정','-'],['W-002','정하늘','참석','100,000']];
+  const users={'재웅':'W-001','서연':'W-002','로그아웃':null};
+  let u='재웅',on=true;
+  const draw=()=>{const my=users[u];
+  const canSee=r=>!on||(my&&r[0]===my);
+  const leaked=!on;
+  el.innerHTML=`<div class="wh">🧪 직접 해보기: 문지기 켜고 끄기</div>
+  <div class="lab">지금 로그인한 사람</div><div class="seg">${Object.keys(users).map(x=>`<button class="${x===u?'on':''}" data-u="${x}">${x==='로그아웃'?'🚪 로그아웃':(x==='재웅'?'🤵 재웅 (W-001)':'👰 서연 (W-002)')}</button>`).join('')}</div>
+  <div class="sw"><span>🛡️ RLS 문지기</span><button class="toggle ${on?'on':''}" data-t="1" aria-label="RLS 켜기 끄기" aria-pressed="${on}"></button></div>
+  <div class="tblw" style="margin:8px 0;box-shadow:none;border:1px solid var(--line)"><table class="mini"><thead><tr><th>결혼식</th><th>하객</th><th>응답</th><th>축의금</th></tr></thead><tbody>${rows.map(r=>canSee(r)?`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`:`<tr class="blocked"><td>🔒</td><td colspan="3">차단됨</td></tr>`).join('')}</tbody></table></div>
+  ${leaked?`<div class="alert r">🚨 RLS가 꺼져 있어 ${u==='로그아웃'?'로그인도 안 한 사람이':u+'님이'} 남의 결혼식 축의금까지 봅니다. 앱 코드가 실수하는 순간 그대로 유출돼요.</div>`:(my?`<div class="alert g">✅ ${u}님은 자기 결혼식(${my}) 행만 볼 수 있어요. 앱 코드가 "전체"를 요청해도 DB가 걸러냅니다.</div>`:`<div class="alert g">✅ 로그인하지 않은 사람은 아무 행도 볼 수 없어요.</div>`)}`;
+  el.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{u=b.dataset.u;draw()});
+  el.querySelector('[data-t]').onclick=()=>{on=!on;draw()}};
+  draw();
+},
+w_next(el){
+  const W=[['자른다',4.0],['나눠 먹는다',2.6],['든다',2.0],['던진다',0.3],['노래한다',-0.8]];
+  let T=0.7,pick=null;
+  const probs=()=>{const ex=W.map(w=>Math.exp(w[1]/T));const s=ex.reduce((a,b)=>a+b,0);return ex.map(x=>x/s)};
+  const draw=()=>{const p=probs();
+  el.innerHTML=`<div class="wh">🧪 직접 해보기: 다음 말 뽑기</div>
+  <div style="font-size:17px;font-weight:700;margin-bottom:10px">"신랑 신부가 함께 케이크를 <span style="color:var(--blue)">${pick!==null?W[pick][0]:'____'}</span>"</div>
+  ${W.map((w,i)=>`<div class="pbar"><span class="w">${w[0]}</span><span class="tr"><i style="width:${(p[i]*100).toFixed(1)}%"></i></span><span class="v">${(p[i]*100).toFixed(1)}%</span></div>`).join('')}
+  <div class="lab" style="margin-top:14px">temperature: <b style="color:var(--text)">${T.toFixed(1)}</b> ${T<0.4?'(거의 항상 1등)':T>1.2?'(엉뚱한 말도 자주)':'(적당히 다양)'}</div>
+  <input type="range" min="0.1" max="2" step="0.1" value="${T}" aria-label="temperature">
+  <div style="margin-top:12px"><button class="smallbtn" data-s="1">🎲 한 단어 뽑기</button></div>`;
+  el.querySelector('input').oninput=e=>{T=+e.target.value;pick=null;draw()};
+  el.querySelector('[data-s]').onclick=()=>{const p=probs();let r=Math.random(),acc=0;pick=p.length-1;for(let i=0;i<p.length;i++){acc+=p[i];if(r<acc){pick=i;break}}draw()}};
+  draw();
+},
+w_tok(el){
+  el.innerHTML=`<div class="wh">🧪 직접 해보기: 토큰 어림잡기</div><textarea aria-label="토큰을 셀 문장">본식스냅 1,700,000원 (원본 별도, DVD 포함). Wedding snap package includes original files.</textarea><div class="result"><div class="big" id="tk">0 토큰</div><div class="sm" id="tks"></div></div><div class="note">어림값입니다. 실제 수는 모델마다 다릅니다.</div>`;
+  const ta=el.querySelector('textarea');
+  const calc=()=>{const s=ta.value;const ko=(s.match(/[가-힣]/g)||[]).length;const en=(s.match(/[A-Za-z]+/g)||[]).length;const num=(s.match(/\d+/g)||[]).length;const pun=(s.match(/[^\sA-Za-z0-9가-힣]/g)||[]).length;
+  const t=Math.round(ko*1.0+en*1.3+num*1.5+pun*0.6);
+  el.querySelector('#tk').textContent=t.toLocaleString()+' 토큰';
+  el.querySelector('#tks').innerHTML=`한글 ${ko}자, 영어 ${en}단어, 숫자 ${num}묶음, 기호 ${pun}개<br>이 글을 하루 1,000번 보내면 한 달에 약 ${(t*1000*30).toLocaleString()} 토큰`};
+  ta.oninput=calc;calc();
+},
+w_where(el){
+  const F=[
+  {n:'📄 견적서 사진 읽기',a:['안 됨 (양식이 무한)','예 (사진, PDF, 카톡 캡처)','예 (확인 버튼)'],v:'AI 적합',c:'v-good',d:'규칙으로 불가능하고, 입력이 제각각이며, 사람이 확인할 수 있습니다. Phase C의 심장.'},
+  {n:'🧮 식대 계산',a:['됨 (인원 × 단가)','아니오','-'],v:'AI 불필요',c:'v-no',d:'곱셈 하나로 끝나는 일에 AI를 쓰면 느리고, 비싸고, 가끔 틀립니다.'},
+  {n:'💬 AI 웨딩플래너 챗봇',a:['대부분 됨 (할 일 목록)','예 (자유 질문)','어려움 (조언은 검증이 힘듦)'],v:'지금은 보류',c:'v-hold',d:'사용자가 원하는 건 대화보다 "지금 뭘 해야 하나"입니다. 규칙 기반 체크리스트가 먼저.'},
+  {n:'👥 하객 명단 정리',a:['일부만 (중복 찾기)','예 (카톡 복사 텍스트)','예 (정리 결과 확인)'],v:'AI 적합 (작게)',c:'v-good',d:'작지만 체감이 큰 기능. 결과를 보여주고 확인받으면 안전합니다.'},
+  {n:'💸 추가금 예측',a:['됨 (통계)','아니오 (정리된 데이터)','-'],v:'통계로 충분',c:'v-no',d:'"같은 업체 계약자의 68%가 평균 40만 원 추가"는 SQL 집계입니다. AI라 부를 필요가 없어요.'}];
+  let k=0;
+  const Q=['① 규칙으로 되나?','② 입력이 제각각인가?','③ 틀리면 확인·되돌리기 가능?'];
+  const draw=()=>{const f=F[k];
+  el.innerHTML=`<div class="wh">🧪 직접 해보기: AI 자리 판정기</div><div class="pillbtns">${F.map((x,i)=>`<button class="${i===k?'on':''}" data-k="${i}">${x.n}</button>`).join('')}</div>
+  ${Q.map((q,i)=>`<div class="qa"><span>${q}</span><span>${f.a[i]}</span></div>`).join('')}
+  <div class="verdict ${f.c}">${f.v}</div><div class="note">${f.d}</div>`;
+  el.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{k=+b.dataset.k;draw()})};
+  draw();
+},
+w_prompt(el){
+  let m=0;
+  const P=[
+  {p:'이 견적서 정리해줘.',r:'"OO스튜디오 견적서입니다. 본식 촬영 패키지는 170만 원이며 원본은 별도로 구매 가능합니다. 전반적으로 합리적인 가격대로 보입니다…"',n:'문장으로 와서 DB에 넣을 수 없고, 묻지도 않은 평가까지 붙었습니다. 항목 이름도 업체 표현 그대로예요.'},
+  {p:'너는 한국 웨딩 견적서 판독 담당이다.\n\n[맥락] 업체마다 항목 이름이 다르다.\n"본식 촬영", "DVD 포함 스냅"은 모두 "본식스냅"이다.\n\n[과업] 항목, 금액, 추가금 조건을 뽑아라.\n\n[규칙]\n- 금액은 원 단위 정수\n- 확실하지 않으면 null, 추측 금지\n- 평가나 의견은 쓰지 마라\n\n[형식] 아래 JSON으로만 답하라.',r:'{ "items": [ { "category": "본식스냅", "original_label": "DVD 포함 스냅", "amount": 1700000, "extra_conditions": "원본 별도", "confidence": 0.94 } ] }',n:'바로 DB에 저장할 수 있고, 표준 항목으로 묶였으며, 모르는 건 지어내지 않습니다.'}];
+  const draw=()=>{const x=P[m];
+  el.innerHTML=`<div class="wh">🧪 비교해보기: 같은 견적서, 다른 지시</div><div class="seg"><button class="${m===0?'on':''}" data-m="0">😐 대충 쓴 지시</button><button class="${m===1?'on':''}" data-m="1">✍️ 업무 지시서</button></div><div class="lab">프롬프트</div><pre class="code" style="white-space:pre-wrap">${esc(x.p)}</pre><div class="lab">AI의 답</div><pre class="code" style="white-space:pre-wrap">${esc(x.r)}</pre><div class="alert ${m?'g':'r'}">${x.n}</div>`;
+  el.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{m=+b.dataset.m;draw()})};
+  draw();
+},
+w_cost(el){
+  const v={u:500,q:4,ti:3000,to:600,pi:3,po:15,fx:1400};
+  const F=[['u','월 사용 커플 수'],['q','커플당 월 견적서 수'],['ti','견적서 1장 입력 토큰'],['to','견적서 1장 출력 토큰'],['pi','입력 단가 ($/100만 토큰)'],['po','출력 단가 ($/100만 토큰)']];
+  el.innerHTML=`<div class="wh">🧪 직접 해보기: 견적서 판독 월 비용</div><div class="kv">${F.map(f=>`<div><label for="c_${f[0]}">${f[1]}</label><input id="c_${f[0]}" type="number" min="0" value="${v[f[0]]}" data-f="${f[0]}"></div>`).join('')}</div><div class="result" id="cr"></div><div class="note">단가와 토큰 수는 예시값입니다. 실제 단가는 모델마다 다르고 자주 바뀌니 공식 가격표를 확인하세요. 환율은 1달러 = 1,400원으로 가정했습니다.</div>`;
+  const calc=()=>{const n=v.u*v.q;const usd=n*(v.ti*v.pi+v.to*v.po)/1e6;const krw=usd*v.fx;
+  el.querySelector('#cr').innerHTML=`<div class="sm">한 달 ${n.toLocaleString()}장 판독</div><div class="big">약 ${Math.round(krw).toLocaleString()}원 / 월</div><div class="sm">커플 한 쌍당 약 ${v.u?Math.round(krw/v.u).toLocaleString():0}원, 견적서 한 장당 약 ${n?Math.round(krw/n).toLocaleString():0}원 ($${usd.toFixed(2)})</div>`};
+  el.querySelectorAll('input').forEach(i=>i.oninput=e=>{v[e.target.dataset.f]=Math.max(0,+e.target.value||0);calc()});
+  calc();
+},
+w_pattern(el){
+  const P=[
+  {n:'① 체이닝',s:SVG.p1,d:'일을 순서대로 나눠 앞 결과를 다음 호출에 넘깁니다. 중간에 코드로 검사 관문을 둘 수 있어요.',ex:'견적서에서 항목 추출 → 형식 검사 → 표준 항목명으로 바꾸기.',w:'단계가 명확하고, 한 번에 시키면 품질이 떨어질 때'},
+  {n:'② 라우팅',s:SVG.p2,d:'입력을 먼저 분류해서 맞는 처리로 보냅니다. 쉬운 질문은 싼 모델, 어려운 질문은 비싼 모델로 보내는 것도 라우팅이에요.',ex:'사진은 비전 판독으로, PDF는 문서 판독으로, 엑셀은 AI 없이 규칙으로.',w:'입력 종류가 뚜렷하게 갈릴 때'},
+  {n:'③ 병렬화',s:SVG.p3,d:'서로 독립적인 일을 동시에 시키고 합칩니다. 같은 일을 여러 번 시켜 다수결을 내는 투표 방식도 있어요.',ex:'한 견적서를 금액, 추가금 조건, 환불 조항으로 나눠 동시에 읽기.',w:'빨라야 하거나, 여러 관점이 필요할 때'},
+  {n:'④ 지휘자-작업자',s:SVG.p4,d:'지휘자 모델이 일을 어떻게 나눌지 그때그때 정해서 작업자에게 맡깁니다. 체이닝과 달리 나누는 방식이 미리 고정되어 있지 않아요.',ex:'"우리 예산으로 가능한 조합 찾아줘" → 지휘자가 필요한 조사 항목을 정하고 나눠 맡김.',w:'하위 작업이 무엇일지 미리 알 수 없을 때'},
+  {n:'⑤ 평가자-개선자',s:SVG.p5,d:'하나가 만들고 다른 하나가 기준으로 채점하며, 통과할 때까지 반복합니다.',ex:'청첩장 문구 생성 → 격식, 길이, 맞춤법 기준으로 평가 → 미달이면 다시.',w:'평가 기준이 분명하고, 반복하면 나아질 때'}];
+  let k=0;
+  const draw=()=>{const p=P[k];
+  el.innerHTML=`<div class="wh">🧪 살펴보기: 워크플로 패턴</div><div class="pillbtns">${P.map((x,i)=>`<button class="${i===k?'on':''}" data-k="${i}">${x.n}</button>`).join('')}</div><div style="margin:6px 0 10px">${p.s}</div><div class="lab">어떻게</div><div class="note" style="margin-top:0">${p.d}</div><div class="lab">amafoyer 예시</div><div class="note" style="margin-top:0">${p.ex}</div><div class="lab">언제 쓰나</div><div class="note" style="margin-top:0">${p.w}</div>`;
+  el.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{k=+b.dataset.k;draw()})};
+  draw();
+},
+w_loop(el){
+  const S2=[
+  {c:'user',r:'👤 사용자',t:'5월 결혼식 미응답 하객들한테 리마인드 알림톡 보내줘',k:60,n:'목표가 책상에 올라갑니다. 지시문과 도구 목록도 함께 올라가 있어요.'},
+  {c:'model',r:'🧠 모델 → 도구 요청',t:'get_guests(wedding_id: "W-001", response: "미정")',k:50,n:'모델은 먼저 미응답자를 찾아야겠다고 판단하고 도구 사용을 요청합니다. 실행은 아직 안 됐어요.'},
+  {c:'tool',r:'⚙️ 앱이 실행한 결과',t:'12명 [ 박OO, 최OO, … ] 중 2명은 전화번호 없음',k:420,n:'앱의 코드가 실제로 DB를 조회하고 결과를 대화에 덧붙였습니다. 책상이 확 커졌죠. 이것이 비용이 쌓이는 지점입니다.'},
+  {c:'model',r:'🧠 모델 → 도구 요청',t:'get_template(type: "리마인드")',k:40,n:'다음 행동을 스스로 정합니다. 순서를 사람이 정해주지 않았다는 점이 워크플로와의 차이예요.'},
+  {c:'tool',r:'⚙️ 앱이 실행한 결과',t:'"OO님, 5월 16일 결혼식 참석 여부를 알려주세요 🙏 [응답하기]"',k:120,n:'템플릿이 책상에 추가됩니다.'},
+  {c:'model',r:'🧠 모델 → 도구 요청',t:'send_alimtalk(대상: 10명, 문구: 리마인드 템플릿)',k:60,n:'이번 도구는 돈이 들고 되돌릴 수 없는 행동입니다.'},
+  {c:'human',r:'🙋 앱이 멈추고 승인 요청',t:'10명에게 알림톡을 보냅니다. 건당 비용이 발생해요. 보낼까요? → 재웅: "보내"',k:40,n:'모델이 아니라 코드가 멈춘 것입니다. 위험한 도구 앞의 승인은 하네스의 핵심 부품이에요.'},
+  {c:'tool',r:'⚙️ 앱이 실행한 결과',t:'10건 발송 성공',k:30,n:'승인 후에야 실제로 실행됩니다.'},
+  {c:'model',r:'🧠 모델 → 최종 답변',t:'10명에게 보냈어요. 전화번호가 없는 2명(김OO, 이OO)은 직접 연락이 필요해요.',k:70,n:'도구 요청 없이 답만 내놓았으니 반복이 끝납니다. 종료 조건 ①: 최종 답변.'}];
+  let k=0;
+  const draw=()=>{const vis=S2.slice(0,k+1);const tok=vis.reduce((a,s)=>a+s.k,0)+800;const calls=vis.filter(s=>s.c==='model').length;
+  el.innerHTML=`<div class="wh">🧪 따라가기: 에이전트 한 바퀴씩</div><div class="tokrow"><span>책상 위 토큰 약 ${tok.toLocaleString()}</span><span>모델 호출 ${calls}번</span></div><div class="bar" style="margin-bottom:10px"><i style="width:${Math.min(100,tok/22)}%"></i></div>${vis.map((s,i)=>`<div class="lp ${s.c} ${i===k?'last':''}"><div class="rl">${s.r}</div>${esc(s.t)}</div>`).join('')}<div class="alert g" style="background:var(--blue-bg);color:var(--text)">${S2[k].n}</div><div style="display:flex;gap:8px;margin-top:12px">${k<S2.length-1?`<button class="smallbtn" data-n="1">다음 단계 (${k+1}/${S2.length})</button>`:`<span class="verdict v-good">완료: 종료 조건 도달</span>`}<button class="smallbtn" data-r="1" style="background:var(--card2);color:var(--sub)">처음부터</button></div><div class="note">지시문과 도구 목록(약 800토큰)은 매 호출마다 함께 들어갑니다.</div>`;
+  const nb=el.querySelector('[data-n]');if(nb)nb.onclick=()=>{k++;draw()};
+  el.querySelector('[data-r]').onclick=()=>{k=0;draw()}};
+  draw();
+},
+w_check(el){
+  const draw=()=>{const n=CHECKS.filter((_,i)=>S.check[i]).length;
+  el.innerHTML=`<div class="wh">✅ ${n} / ${CHECKS.length} 설명할 수 있어요</div><div class="bar" style="margin-bottom:8px"><i style="width:${n/CHECKS.length*100}%"></i></div><div class="checks">${CHECKS.map((c,i)=>`<label><input type="checkbox" data-i="${i}" ${S.check[i]?'checked':''}><span>${c}</span></label>`).join('')}</div>`;
+  el.querySelectorAll('input').forEach(i=>i.onchange=e=>{S.check[e.target.dataset.i]=e.target.checked;save();draw()})};
+  draw();
+}
+};
+render();
+</script>
+<script>
+if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
+</script>
+</body>
+</html>
