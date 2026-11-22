@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>재웅 운세 캘린더</title>
+<meta name="theme-color" content="#F2F4F6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101013" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="운세캘린더">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* layout: one phone-width column; summary first, then calendar, then the chosen day */
+  --bg:#F2F4F6; --card:#FFFFFF; --text:#191F28; --sub:#6B7684; --muted:#B0B8C1; --line:#E5E8EB;
+  --blue:#3182F6; --blue-soft:#E8F3FF; --blue-ink:#1B64DA;
+  --red:#F04452; --red-soft:#FFEEF0; --red-ink:#E42939;
+  --neutral:#F2F4F6; --neutral-ink:#4E5968;
+  --font:"Pretendard","Noto Sans KR",-apple-system,"Apple SD Gothic Neo",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#101013; --card:#1D1D22; --text:#F2F4F6; --sub:#9EA7B2; --muted:#5E6670; --line:#2C2C33;
+  --blue:#3B8BFF; --blue-soft:#1A2A44; --blue-ink:#8CBCFF;
+  --red:#F25563; --red-soft:#3A1C22; --red-ink:#FF8A95;
+  --neutral:#26262C; --neutral-ink:#C2C9D1; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#101013; --card:#1D1D22; --text:#F2F4F6; --sub:#9EA7B2; --muted:#5E6670; --line:#2C2C33;
+  --blue:#3B8BFF; --blue-soft:#1A2A44; --blue-ink:#8CBCFF;
+  --red:#F25563; --red-soft:#3A1C22; --red-ink:#FF8A95;
+  --neutral:#26262C; --neutral-ink:#C2C9D1; color-scheme:dark;}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);-webkit-font-smoothing:antialiased}
+.wrap{max-width:480px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(48px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));display:flex;flex-direction:column;gap:12px}
+.top{padding:8px 4px 4px}
+.top h1{font-size:22px;font-weight:800;margin:0;letter-spacing:-.02em;text-wrap:balance}
+.top p{margin:4px 0 0;color:var(--sub);font-size:14px}
+.card{background:var(--card);border-radius:22px;padding:22px 20px}
+.eyebrow{font-size:14px;color:var(--sub);font-weight:500}
+.hero{cursor:pointer;display:flex;flex-direction:column;gap:14px}
+.hero-row{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.big{font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.big small{font-size:22px;font-weight:700;margin-left:2px}
+.head{font-size:20px;font-weight:700;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.pill{display:inline-flex;align-items:center;padding:6px 10px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap}
+.l5{background:var(--blue);color:#fff}.l4{background:var(--blue-soft);color:var(--blue-ink)}
+.l3{background:var(--neutral);color:var(--neutral-ink)}.l2{background:var(--red-soft);color:var(--red-ink)}
+.l1{background:var(--red);color:#fff}
+.bars{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.bar{display:flex;flex-direction:column;gap:6px}
+.bar span{font-size:12px;color:var(--sub)}
+.bar b{font-size:15px;font-variant-numeric:tabular-nums}
+.track{height:6px;border-radius:3px;background:var(--neutral);overflow:hidden}
+.track i{display:block;height:100%;border-radius:3px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:0;border-radius:999px;padding:10px 16px;font:600 15px var(--font);background:var(--card);color:var(--sub);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--text);color:var(--card)}
+.chip:focus-visible,.day:focus-visible,.nav button:focus-visible,.hero:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.nav h2{font-size:20px;font-weight:800;margin:0;letter-spacing:-.02em}
+.nav button{border:0;background:var(--neutral);color:var(--text);width:36px;height:36px;border-radius:12px;font-size:18px;cursor:pointer}
+.nav button:disabled{opacity:.35;cursor:default}
+.msum{color:var(--sub);font-size:14px;margin:0 0 14px;line-height:1.55}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.wd{text-align:center;font-size:12px;color:var(--muted);padding:4px 0 6px;font-weight:500}
+.wd.sun{color:var(--red)}.wd.sat{color:var(--blue)}
+.day{border:0;background:transparent;border-radius:14px;padding:6px 0 8px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;font-family:var(--font);color:var(--text);position:relative}
+.day .n{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.day .s{min-width:30px;height:22px;border-radius:8px;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.day.past{opacity:.38}
+.day.today .n{color:var(--blue);font-weight:800}
+.day.today::after{content:"";position:absolute;top:3px;right:calc(50% - 16px);width:5px;height:5px;border-radius:50%;background:var(--blue)}
+.day.sel{background:var(--neutral)}
+.day.bd .n::after{content:" 🎂";font-size:10px}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.legend .pill{font-size:12px;padding:4px 9px}
+.hl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.hl div{background:var(--bg);border-radius:14px;padding:12px}
+.hl span{display:block;font-size:12px;color:var(--sub);margin-bottom:4px}
+.hl b{font-size:14px;line-height:1.5}
+.detail{display:flex;flex-direction:column;gap:18px}
+.rows{display:flex;flex-direction:column;gap:16px}
+.row{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start}
+.ico{width:44px;height:44px;border-radius:14px;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:22px}
+.row-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+.row-top b{font-size:16px}
+.row p{margin:0;color:var(--sub);font-size:14px;line-height:1.55}
+.tips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tip{border-radius:16px;padding:14px}
+.tip span{display:block;font-size:12px;font-weight:700;margin-bottom:6px}
+.tip b{font-size:15px;line-height:1.45;font-weight:600}
+.tip.do{background:var(--blue-soft)}.tip.do span{color:var(--blue-ink)}
+.tip.dont{background:var(--red-soft)}.tip.dont span{color:var(--red-ink)}
+.badge{background:var(--blue-soft);color:var(--blue-ink);border-radius:14px;padding:12px 14px;font-size:14px;font-weight:600}
+.cookie{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border-radius:16px;padding:14px 16px}
+.cookie .ci{font-size:26px;line-height:1}
+.cookie span{display:block;font-size:12px;font-weight:700;color:var(--sub);margin-bottom:4px}
+.cookie b{font-size:15px;font-weight:600;line-height:1.5;text-wrap:pretty}
+.wx{display:grid;grid-template-columns:40px auto 1fr;gap:12px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.wx .wi{font-size:28px;line-height:1;text-align:center}
+.wx .wt span{display:block;font-size:12px;color:var(--sub)}
+.wx .wt b{font-size:18px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.wx .wt em{display:block;font-style:normal;font-size:12px;color:var(--sub)}
+.wx p{margin:0;font-size:13px;color:var(--sub);line-height:1.5}
+@media (max-width:360px){.wx{grid-template-columns:40px 1fr}.wx p{grid-column:1/-1}}
+.foot{color:var(--muted);font-size:12px;text-align:center;line-height:1.6;padding:8px 12px 0}
+.loading{color:var(--sub);font-size:14px;padding:40px 0;text-align:center}
+@media (prefers-reduced-motion:no-preference){.track i{transition:width .4s ease}.day,.chip{transition:background .15s}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <h1>재웅님의 운세 캘린더</h1>
+    <p>2026년 11월부터 2027년 12월까지, 매일의 흐름을 확인해요</p>
+  </header>
+
+  <section class="card hero" id="hero" tabindex="0" role="button" aria-label="오늘 날짜 보기">
+    <div class="loading">불러오는 중이에요</div>
+  </section>
+
+  <nav class="chips" id="chips" aria-label="운세 종류"></nav>
+
+  <section class="card">
+    <div class="nav">
+      <button id="prev" aria-label="이전 달">‹</button>
+      <h2 id="mtitle"></h2>
+      <button id="next" aria-label="다음 달">›</button>
+    </div>
+    <p class="msum" id="msum"></p>
+    <div class="grid" id="grid"></div>
+    <div class="legend" id="legend"></div>
+    <div class="hl" id="hl"></div>
+  </section>
+
+  <section class="card detail" id="detail"></section>
+
+  <p class="foot">사주 원국과 대운, 세운, 월운, 일진을 바탕으로 계산한 재미용 운세예요.<br>중요한 결정은 실제 상황을 보고 내려주세요.<br><span id="wxnote">날씨는 11월 18일에 받은 서울 예보이고, 예보가 없는 날짜는 서울 평년 기온(1991~2020)이에요.</span></p>
+</main>
+
+<script>
+const CATS=[{k:'t',name:'종합',ico:'✨'},{k:'money',name:'재물',ico:'💰'},{k:'love',name:'애정',ico:'❤️'},{k:'health',name:'건강',ico:'💪'},{k:'work',name:'업무',ico:'💼'}];
+const LV=[null,{n:'쉬어가요',h:'오늘은 몸을 사리는 게 좋아요'},{n:'조심해요',h:'조금 조심하면 괜찮아요'},{n:'무난해요',h:'무난하게 흘러가는 하루예요'},{n:'좋아요',h:'좋은 흐름이 이어지는 날이에요'},{n:'최고예요',h:'오늘은 최고의 날이에요'}];
+const WD=['일','월','화','수','목','금','토'];
+const lvl=s=>s>=75?5:s>=63?4:s>=50?3:s>=40?2:1;
+const barColor=s=>{const l=lvl(s);return l>=4?'var(--blue)':l===3?'var(--muted)':'var(--red)'};
+const pad=n=>String(n).padStart(2,'0');
+const iso=(y,m,d)=>`${y}-${pad(m)}-${pad(d)}`;
+const seoulToday=()=>{const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());return p};
+let D,today,sel,cat='t',ym;
+const MIN=[2026,11],MAX=[2027,12];
+const val=(r,k)=>k==='t'?r.t:r.s[k];
+const fmtDate=s=>{const [y,m,d]=s.split('-').map(Number);const w=WD[new Date(y,m-1,d).getDay()];return `${m}월 ${d}일 ${w}요일`};
+
+let LW=null;
+const WMO=c=>c==null?null:c===0?['☀️','맑음']:c<=2?['🌤️','구름 조금']:c===3?['☁️','흐림']:c<=48?['🌫️','안개']:c<=67?['🌧️','비']:c<=77?['🌨️','눈']:c<=82?['🌦️','소나기']:c<=86?['🌨️','눈']:['⛈️','뇌우'];
+const wxAt=()=>{const a=LW&&LW.at;if(!a)return '11월 18일';const [d,t]=a.split('T');const [,m,dd]=d.split('-').map(Number);return `${m}월 ${dd}일 ${t?+t.slice(0,2)+'시':''}`.trim()};
+function wx(k){
+  const W=D.wx,m=+k.split('-')[1];
+  const f=(LW&&LW.days&&LW.days[k])||W.days[k];
+  let hi,lo,p=0,icon,label,cond='';
+  if(f){[hi,lo,p]=f;hi=Math.round(hi);lo=Math.round(lo);p=p||0;label=`${W.city} 예보`;
+    const w=WMO(f[3]);
+    if(w){[icon,cond]=w}
+    else if(p>=60){icon=hi<=2?'🌨️':'🌧️';cond=hi<=2?'눈 소식':'비 소식'}
+    else{icon='🌤️';cond=p>=30?`비 올 확률 ${p}%`:'비 소식 없음'}}
+  else{[hi,lo]=W.normals[m-1].map(Math.round);label=`${W.city} ${m}월 평년 기온`;icon='📅';cond='예보는 아직이에요'}
+  let tip;
+  if(p>=60)tip=hi<=2?'눈길 미끄러워요. 천천히 다녀요':'우산 꼭 챙겨요';
+  else if(lo<=0)tip='영하예요. 차가운 사주라 더 춥게 느껴져요. 목도리 필수예요';
+  else if(hi<=10)tip='쌀쌀해요. 겉옷 하나 더 챙겨요';
+  else if(hi>=30)tip='더워요. 물 자주 마시고 그늘로 다녀요';
+  else if(hi>=25)tip='조금 더워요. 가볍게 입어요';
+  else tip='다니기 좋은 날씨예요';
+  return `<div class="wx"><div class="wi" aria-hidden="true">${icon}</div><div class="wt"><span>${label}${f?'':''}</span><b>${hi}° / ${lo}°</b><em>${cond}</em></div><p>${tip}</p></div>`;
+}
+const cookie=(r,t='오늘의')=>`<div class="cookie"><div class="ci" aria-hidden="true">🥠</div><div><span>${t} 포춘쿠키</span><b>${r.f}</b></div></div>`;
+function hero(){
+  const r=D.days[today];const el=document.getElementById('hero');
+  if(!r){el.innerHTML='<div class="eyebrow">오늘은 캘린더 범위 밖이에요</div>';return}
+  const l=lvl(r.t);
+  el.innerHTML=`<div class="eyebrow">오늘, ${fmtDate(today)}</div>
+  <div class="hero-row"><div class="big">${r.t}<small>점</small></div><span class="pill l${l}">${LV[l].n}</span></div>
+  <p class="head">${LV[l].h}</p>
+  ${cookie(r)}
+  ${wx(today)}
+  <div class="bars">${CATS.slice(1).map(c=>`<div class="bar"><span>${c.name}</span><b>${r.s[c.k]}</b><div class="track"><i style="width:${r.s[c.k]}%;background:${barColor(r.s[c.k])}"></i></div></div>`).join('')}</div>`;
+}
+function chips(){
+  document.getElementById('chips').innerHTML=CATS.map(c=>`<button class="chip" id="chip-${c.k}" aria-pressed="${c.k===cat}" data-k="${c.k}">${c.ico} ${c.name}</button>`).join('');
+}
+function cal(){
+  const [y,m]=ym;
+  document.getElementById('mtitle').textContent=`${y}년 ${m}월`;
+  document.getElementById('prev').disabled=(y===MIN[0]&&m===MIN[1]);
+  document.getElementById('next').disabled=(y===MAX[0]&&m===MAX[1]);
+  const mid=D.days[iso(y,m,20)];
+  document.getElementById('msum').textContent=mid?D.months[mid.m]:'';
+  const first=new Date(y,m-1,1).getDay(),last=new Date(y,m,0).getDate();
+  let h=WD.map((w,i)=>`<div class="wd ${i===0?'sun':i===6?'sat':''}">${w}</div>`).join('');
+  for(let i=0;i<first;i++)h+='<div></div>';
+  const list=[];
+  for(let d=1;d<=last;d++){
+    const k=iso(y,m,d),r=D.days[k];if(!r){h+='<div></div>';continue}
+    const v=val(r,cat),l=lvl(v);list.push([k,v,d]);
+    const cls=['day',k<today?'past':'',k===today?'today':'',k===sel?'sel':'',r.bd?'bd':''].join(' ');
+    h+=`<button class="${cls}" data-k="${k}" aria-label="${m}월 ${d}일 ${LV[l].n} ${v}점"><span class="n">${d}</span><span class="s l${l}">${v}</span></button>`;
+  }
+  document.getElementById('grid').innerHTML=h;
+  document.getElementById('legend').innerHTML=[5,4,3,2,1].map(l=>`<span class="pill l${l}">${LV[l].n}</span>`).join('');
+  const up=list.filter(x=>x[0]>=today);const pool=up.length?up:list;
+  const best=[...pool].sort((a,b)=>b[1]-a[1]).slice(0,3).sort((a,b)=>a[2]-b[2]).map(x=>x[2]+'일').join(', ');
+  const worst=[...pool].sort((a,b)=>a[1]-b[1]).slice(0,3).sort((a,b)=>a[2]-b[2]).map(x=>x[2]+'일').join(', ');
+  const cn=CATS.find(c=>c.k===cat).name;
+  document.getElementById('hl').innerHTML=`<div><span>${cn} 좋은 날</span><b>${best}</b></div><div><span>${cn} 조심할 날</span><b>${worst}</b></div>`;
+}
+function detail(){
+  const r=D.days[sel],l=lvl(r.t);
+  const bd=r.bd?'<div class="badge">🎂 생일이에요. 축하받고 인정받는 기운이 있어요</div>':'';
+  document.getElementById('detail').innerHTML=`
+  <div><div class="eyebrow">${sel===today?'오늘, ':''}${fmtDate(sel)}</div>
+  <div class="hero-row" style="margin-top:10px"><div class="big">${r.t}<small>점</small></div><span class="pill l${l}">${LV[l].n}</span></div>
+  <p class="head" style="margin-top:12px">${LV[l].h}</p></div>
+  ${bd}
+  ${cookie(r,sel===today?'오늘의':'이날의')}
+  ${wx(sel)}
+  <div class="rows">${CATS.slice(1).map(c=>{const v=r.s[c.k],cl=lvl(v);return `<div class="row"><div class="ico" aria-hidden="true">${c.ico}</div><div><div class="row-top"><b>${c.name}</b><span class="pill l${cl}">${v}점</span></div><p>${r.x[c.k]}</p></div></div>`}).join('')}</div>
+  <div class="tips"><div class="tip do"><span>이렇게 해보세요</span><b>${r.do}</b></div><div class="tip dont"><span>이건 피해요</span><b>${r.dont}</b></div></div>`;
+}
+function useWx(w){
+  if(!w||!w.days)return;
+  if(LW&&LW.at&&w.at&&w.at<LW.at)return;
+  LW=w;try{localStorage.setItem('wx',JSON.stringify(w))}catch(_){}
+  hero();detail();
+  const n=document.getElementById('wxnote');if(n)n.textContent=`날씨는 ${wxAt()}에 받은 서울 예보이고, 예보가 없는 날짜는 서울 평년 기온(1991~2020)이에요.`;
+}
+function refreshWx(){
+  const n=document.getElementById('wxnote');if(n&&LW)n.textContent=`날씨는 ${wxAt()}에 받은 서울 예보이고, 예보가 없는 날짜는 서울 평년 기온(1991~2020)이에요.`;
+  if(navigator.onLine===false)return;
+  const u='https://api.open-meteo.com/v1/forecast?latitude=37.5665&longitude=126.978&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,weather_code&timezone=Asia%2FSeoul&forecast_days=16';
+  fetch(u,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
+    if(!j||!j.daily)return;const d=j.daily,days={};
+    d.time.forEach((t,i)=>{days[t]=[d.temperature_2m_max[i],d.temperature_2m_min[i],d.precipitation_probability_max[i],d.weather_code[i]]});
+    const now=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).format(new Date()).replace(' ','T');
+    useWx({at:now,days});
+  }).catch(()=>{});
+}
+window.addEventListener('online',()=>D&&refreshWx());
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+function render(){chips();cal();detail()}
+function go(k){sel=k;const [y,m]=k.split('-').map(Number);ym=[y,m];render()}
+document.addEventListener('click',e=>{
+  const c=e.target.closest('.chip');if(c){cat=c.dataset.k;try{localStorage.setItem('cat',cat)}catch(_){};render();return}
+  const d=e.target.closest('.day');if(d){sel=d.dataset.k;cal();detail();document.getElementById('detail').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});return}
+});
+document.getElementById('hero').addEventListener('click',()=>D.days[today]&&go(today));
+document.getElementById('hero').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();D.days[today]&&go(today)}});
+document.getElementById('prev').onclick=()=>{let [y,m]=ym;m--;if(m<1){m=12;y--}ym=[y,m];cal()};
+document.getElementById('next').onclick=()=>{let [y,m]=ym;m++;if(m>12){m=1;y++}ym=[y,m];cal()};
+fetch('data.json').then(r=>r.json()).then(j=>{
+  D=j;today=seoulToday();
+  try{const s=localStorage.getItem('cat');if(s&&CATS.some(c=>c.k===s))cat=s}catch(_){}
+  sel=D.days[today]?today:Object.keys(D.days)[0];
+  const [y,m]=sel.split('-').map(Number);ym=[y,m];
+  try{const c=JSON.parse(localStorage.getItem('wx')||'null');if(c&&c.days)LW=c}catch(_){}
+  hero();render();refreshWx();
+}).catch(()=>{document.getElementById('hero').innerHTML='<div class="loading">데이터를 불러오지 못했어요. 새로고침해 주세요</div>'});
+</script>
+</body>
+</html>
