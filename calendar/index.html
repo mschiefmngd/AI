@@ -110,6 +110,26 @@ html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font
 .wx .wt em{display:block;font-style:normal;font-size:12px;color:var(--sub)}
 .wx p{margin:0;font-size:13px;color:var(--sub);line-height:1.5}
 @media (max-width:360px){.wx{grid-template-columns:40px 1fr}.wx p{grid-column:1/-1}}
+.trend-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+.trend-head h2{font-size:18px;font-weight:800;margin:0;letter-spacing:-.02em}
+.seg{display:inline-flex;background:var(--neutral);border-radius:12px;padding:3px}
+.seg button{border:0;background:transparent;font:600 13px var(--font);color:var(--sub);padding:7px 12px;border-radius:9px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--text)}
+.seg button:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.tsub{color:var(--sub);font-size:13px;margin:0 0 10px;line-height:1.5}
+.chart{position:relative;touch-action:pan-y}
+.chart svg{display:block;width:100%;height:200px;overflow:visible}
+.chart .gl{stroke:var(--line);stroke-width:1}
+.chart .avg{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 4}
+.chart .ax{fill:var(--muted);font-size:11px;font-family:var(--font)}
+.chart .ln{fill:none;stroke:var(--blue);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.chart .ar{fill:var(--blue);opacity:.1}
+.chart .lab{fill:var(--sub);font-size:11px;font-weight:700;font-family:var(--font)}
+.chart .hl{stroke:var(--muted);stroke-width:1}
+.chart .dot{fill:var(--blue);stroke:var(--card);stroke-width:2}
+.chart .tdot{fill:var(--card);stroke:var(--blue);stroke-width:2}
+.tip{position:absolute;top:0;transform:translateX(-50%);background:var(--text);color:var(--card);border-radius:10px;padding:6px 10px;font-size:12px;font-weight:600;white-space:nowrap;pointer-events:none;display:none}
+.tip b{font-size:14px;font-variant-numeric:tabular-nums}
 .foot{color:var(--muted);font-size:12px;text-align:center;line-height:1.6;padding:8px 12px 0}
 .loading{color:var(--sub);font-size:14px;padding:40px 0;text-align:center}
 @media (prefers-reduced-motion:no-preference){.track i{transition:width .4s ease}.day,.chip{transition:background .15s}}
@@ -138,6 +158,14 @@ html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font
     <div class="grid" id="grid"></div>
     <div class="legend" id="legend"></div>
     <div class="hl" id="hl"></div>
+  </section>
+
+  <section class="card" id="trend">
+    <div class="trend-head"><h2 id="ttitle">흐름</h2>
+      <div class="seg" role="group" aria-label="그래프 기간"><button id="tm-month" aria-pressed="true">월별</button><button id="tm-day" aria-pressed="false">일별</button></div>
+    </div>
+    <p class="tsub" id="tsub"></p>
+    <div class="chart" id="chart"><div class="tip" id="tip"></div></div>
   </section>
 
   <section class="card detail" id="detail"></section>
@@ -254,16 +282,62 @@ function refreshWx(){
 }
 window.addEventListener('online',()=>D&&refreshWx());
 if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;let done=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!done){done=true;location.reload()}});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}
-function render(){chips();cal();detail()}
+let tmode='month';
+const MONTHS=()=>{const o=[];let [y,m]=MIN;while(y<MAX[0]||(y===MAX[0]&&m<=MAX[1])){o.push([y,m]);m++;if(m>12){m=1;y++}}return o};
+function series(){
+  const cn=CATS.find(c=>c.k===cat).name;
+  if(tmode==='month'){
+    const pts=MONTHS().map(([y,m])=>{const ks=Object.keys(D.days).filter(k=>k.startsWith(`${y}-${pad(m)}`));const v=Math.round(ks.reduce((a,k)=>a+val(D.days[k],cat),0)/ks.length);return {k:`${y}-${pad(m)}`,v,x:String(m),y,m,full:`${y}년 ${m}월`}});
+    return {pts,cn,label:`${cn} 월별 평균`,cur:`${ym[0]}-${pad(ym[1])}`};
+  }
+  const [y,m]=ym,last=new Date(y,m,0).getDate(),pts=[];
+  for(let d=1;d<=last;d++){const k=iso(y,m,d),r=D.days[k];if(r)pts.push({k,v:val(r,cat),x:String(d),full:`${m}월 ${d}일`})}
+  return {pts,cn,label:`${y}년 ${m}월 ${cn} 일별`,cur:sel};
+}
+function trend(){
+  document.getElementById('tm-month').setAttribute('aria-pressed',tmode==='month');
+  document.getElementById('tm-day').setAttribute('aria-pressed',tmode==='day');
+  const {pts,cn,label,cur}=series();
+  document.getElementById('ttitle').textContent=`${cn} 흐름`;
+  const box=document.getElementById('chart'),W=Math.max(280,box.clientWidth),H=200,L=28,R=10,T=22,B=24;
+  const vs=pts.map(p=>p.v),lo=Math.min(40,Math.floor((Math.min(...vs)-4)/20)*20),hi=Math.max(80,Math.ceil((Math.max(...vs)+4)/20)*20);
+  const X=i=>L+(pts.length===1?0:i*(W-L-R)/(pts.length-1)),Y=v=>T+(hi-v)*(H-T-B)/(hi-lo);
+  let g='';
+  for(let t=lo;t<=hi;t+=20){g+=`<line class="${t===60?'avg':'gl'}" x1="${L}" x2="${W-R}" y1="${Y(t)}" y2="${Y(t)}"/><text class="ax" x="${L-6}" y="${Y(t)+4}" text-anchor="end">${t}</text>`}
+  const step=tmode==='month'?1:7;
+  pts.forEach((p,i)=>{if(tmode==='month'||i%step===0||(i===pts.length-1&&i%step>2)){const yr=p.x;g+=`<text class="ax" x="${X(i)}" y="${H-6}" text-anchor="middle">${yr}</text>`}});
+  const path=pts.map((p,i)=>`${i?'L':'M'}${X(i).toFixed(1)},${Y(p.v).toFixed(1)}`).join('');
+  const area=`${path}L${X(pts.length-1).toFixed(1)},${Y(lo)}L${X(0).toFixed(1)},${Y(lo)}Z`;
+  const imax=vs.indexOf(Math.max(...vs)),imin=vs.indexOf(Math.min(...vs));
+  const lab=(i,up)=>`<text class="lab" x="${Math.min(W-R-14,Math.max(L+14,X(i)))}" y="${Y(pts[i].v)+(up?-9:16)}" text-anchor="middle">${up?'최고':'최저'} ${pts[i].v}</text>`;
+  const ci=pts.findIndex(p=>p.k===cur);
+  const curDot=ci>=0?`<circle class="tdot" cx="${X(ci)}" cy="${Y(pts[ci].v)}" r="5"/>`:'';
+  const svg=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}. 최고 ${pts[imax].full} ${pts[imax].v}점, 최저 ${pts[imin].full} ${pts[imin].v}점. 점선은 평균 60점"><title>${label}</title>${g}<path class="ar" d="${area}"/><path class="ln" d="${path}"/>${curDot}${lab(imax,1)}${lab(imin,0)}<line class="hl" id="hl" y1="${T}" y2="${H-B}" style="display:none"/><circle class="dot" id="hd" r="5" style="display:none"/><rect id="hit" x="0" y="0" width="${W}" height="${H}" fill="transparent"/></svg>`;
+  box.querySelector('svg')&&box.querySelector('svg').remove();
+  box.insertAdjacentHTML('afterbegin',svg);
+  document.getElementById('tsub').textContent=tmode==='month'?'2026년 11월부터 2027년 12월까지 달마다의 평균이에요. 점선은 내 평균(60점)이고, 점을 누르면 그 달 달력으로 이동해요':'점선은 내 평균(60점)이에요. 점을 누르면 그날 운세를 볼 수 있어요';
+  const tip=document.getElementById('tip'),hl=document.getElementById('hl'),hd=document.getElementById('hd'),hit=document.getElementById('hit');
+  const near=e=>{const r=box.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width;let b=0,bd=1e9;pts.forEach((p,i)=>{const d=Math.abs(X(i)-x);if(d<bd){bd=d;b=i}});return b};
+  const show=i=>{const p=pts[i],x=X(i),y=Y(p.v);hl.setAttribute('x1',x);hl.setAttribute('x2',x);hl.style.display='';hd.setAttribute('cx',x);hd.setAttribute('cy',y);hd.style.display='';
+    const r=box.getBoundingClientRect(),px=x*r.width/W;tip.innerHTML=`${p.full} <b>${p.v}점</b>`;tip.style.display='block';tip.style.left=Math.min(r.width-tip.offsetWidth/2,Math.max(tip.offsetWidth/2,px))+'px';tip.style.top=Math.max(0,y*r.height/H-40)+'px'};
+  const hide=()=>{tip.style.display='none';hl.style.display='none';hd.style.display='none'};
+  hit.addEventListener('pointermove',e=>show(near(e)));
+  hit.addEventListener('pointerleave',hide);
+  hit.addEventListener('click',e=>{const p=pts[near(e)];if(tmode==='month'){ym=[p.y,p.m];cal();trend();document.getElementById('grid').scrollIntoView({behavior:'smooth',block:'center'})}else{sel=p.k;cal();detail();trend();document.getElementById('detail').scrollIntoView({behavior:'smooth',block:'start'})}});
+}
+document.getElementById('tm-month').onclick=()=>{tmode='month';trend()};
+document.getElementById('tm-day').onclick=()=>{tmode='day';trend()};
+let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>D&&trend(),150)});
+function render(){chips();cal();detail();trend()}
 function go(k){sel=k;const [y,m]=k.split('-').map(Number);ym=[y,m];render()}
 document.addEventListener('click',e=>{
   const c=e.target.closest('.chip');if(c){cat=c.dataset.k;try{localStorage.setItem('cat',cat)}catch(_){};render();return}
-  const d=e.target.closest('.day');if(d){sel=d.dataset.k;cal();detail();document.getElementById('detail').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});return}
+  const d=e.target.closest('.day');if(d){sel=d.dataset.k;cal();detail();if(tmode==='day')trend();document.getElementById('detail').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});return}
 });
 document.getElementById('hero').addEventListener('click',()=>D.days[today]&&go(today));
 document.getElementById('hero').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();D.days[today]&&go(today)}});
-document.getElementById('prev').onclick=()=>{let [y,m]=ym;m--;if(m<1){m=12;y--}ym=[y,m];cal()};
-document.getElementById('next').onclick=()=>{let [y,m]=ym;m++;if(m>12){m=1;y++}ym=[y,m];cal()};
+document.getElementById('prev').onclick=()=>{let [y,m]=ym;m--;if(m<1){m=12;y--}ym=[y,m];cal();trend()};
+document.getElementById('next').onclick=()=>{let [y,m]=ym;m++;if(m>12){m=1;y++}ym=[y,m];cal();trend()};
 fetch('data.json').then(r=>r.json()).then(j=>{
   D=j;today=seoulToday();
   try{const s=localStorage.getItem('cat');if(s&&CATS.some(c=>c.k===s))cat=s}catch(_){}
