@@ -1,5 +1,5 @@
 // 내용을 고칠 때마다 아래 버전 숫자를 올려주세요 (v1 -> v2). 그래야 폰이 새 버전을 받습니다.
-const CACHE = 'unse-calendar-v2';
+const CACHE = 'unse-calendar-v3';
 const FILES = [
   './',
   './index.html',
