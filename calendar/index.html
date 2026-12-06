@@ -149,8 +149,8 @@ html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font
 const CATS=[{k:'t',name:'종합',ico:'✨'},{k:'money',name:'재물',ico:'💰'},{k:'love',name:'애정',ico:'❤️'},{k:'health',name:'건강',ico:'💪'},{k:'work',name:'업무',ico:'💼'}];
 const LV=[null,{n:'쉬어가요',h:'오늘은 몸을 사리는 게 좋아요'},{n:'조심해요',h:'조금 조심하면 괜찮아요'},{n:'무난해요',h:'무난하게 흘러가는 하루예요'},{n:'좋아요',h:'좋은 흐름이 이어지는 날이에요'},{n:'최고예요',h:'오늘은 최고의 날이에요'}];
 const WD=['일','월','화','수','목','금','토'];
-const lvl=s=>s>=75?5:s>=63?4:s>=50?3:s>=40?2:1;
-const barColor=s=>{const l=lvl(s);return l>=4?'var(--blue)':l===3?'var(--muted)':'var(--red)'};
+const lvl=(s,c)=>{const q=(c?D.cutc:D.cut)||[40,50,63,75];return s>=q[3]?5:s>=q[2]?4:s>=q[1]?3:s>=q[0]?2:1};
+const barColor=s=>{const l=lvl(s,1);return l>=4?'var(--blue)':l===3?'var(--muted)':'var(--red)'};
 const pad=n=>String(n).padStart(2,'0');
 const iso=(y,m,d)=>`${y}-${pad(m)}-${pad(d)}`;
 const seoulToday=()=>{const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());return p};
@@ -209,7 +209,7 @@ function cal(){
   const list=[];
   for(let d=1;d<=last;d++){
     const k=iso(y,m,d),r=D.days[k];if(!r){h+='<div></div>';continue}
-    const v=val(r,cat),l=lvl(v);list.push([k,v,d]);
+    const v=val(r,cat),l=lvl(v,cat!=='t');list.push([k,v,d]);
     const cls=['day',k<today?'past':'',k===today?'today':'',k===sel?'sel':'',r.bd?'bd':''].join(' ');
     h+=`<button class="${cls}" data-k="${k}" aria-label="${m}월 ${d}일 ${LV[l].n} ${v}점"><span class="n">${d}</span><span class="s l${l}">${v}</span></button>`;
   }
@@ -231,7 +231,7 @@ function detail(){
   ${bd}
   ${cookie(r,sel===today?'오늘의':'이날의')}
   ${wx(sel)}
-  <div class="rows">${CATS.slice(1).map(c=>{const v=r.s[c.k],cl=lvl(v);return `<div class="row"><div class="ico" aria-hidden="true">${c.ico}</div><div><div class="row-top"><b>${c.name}</b><span class="pill l${cl}">${v}점</span></div><p>${r.x[c.k]}</p></div></div>`}).join('')}</div>
+  <div class="rows">${CATS.slice(1).map(c=>{const v=r.s[c.k],cl=lvl(v,1);return `<div class="row"><div class="ico" aria-hidden="true">${c.ico}</div><div><div class="row-top"><b>${c.name}</b><span class="pill l${cl}">${v}점</span></div><p>${r.x[c.k]}</p></div></div>`}).join('')}</div>
   <div class="tips"><div class="tip do"><span>이렇게 해보세요</span><b>${r.do}</b></div><div class="tip dont"><span>이건 피해요</span><b>${r.dont}</b></div></div>`;
 }
 function useWx(w){
@@ -253,7 +253,7 @@ function refreshWx(){
   }).catch(()=>{});
 }
 window.addEventListener('online',()=>D&&refreshWx());
-if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;let done=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!done){done=true;location.reload()}});window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}))}
 function render(){chips();cal();detail()}
 function go(k){sel=k;const [y,m]=k.split('-').map(Number);ym=[y,m];render()}
 document.addEventListener('click',e=>{
